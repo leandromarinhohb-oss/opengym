@@ -757,45 +757,33 @@ h4.sec{
 .hm-legend .hm-c{width:10px;height:10px}
 
 /* --- muscle map --- */
-/* Anatomy-mannequin look: a light-grey figure with soft volume, worked muscles in four
-   steps of muscle red. Fills come from per-shape radial gradients in BodyMap.jsx, whose
-   colours are these variables — so CSS must not set `fill` on the paths themselves. */
+/* Flat anatomy-chart look: navy panel, slate figure, darker slate muscles separated by light
+   lines (the underlay below), worked muscles in four steps of muscle red. Same panel in both
+   themes — it is an illustration, like a printed chart. */
 .bodymap{
-  display:flex;gap:6px;justify-content:center;align-items:flex-start;
-  padding:10px 0 6px;border-radius:var(--r);
-  background:radial-gradient(60% 55% at 50% 42%, var(--bm-spot) 0%, transparent 72%);
-  --bm-skin-hi:#ececef; --bm-skin-lo:#a3a4aa; --bm-gap:#828389; --bm-under:#97989e;
-  --bm-l1-hi:#ffc9b6; --bm-l1-lo:#ee9478;
-  --bm-l2-hi:#ffa98d; --bm-l2-lo:#e26746;
-  --bm-l3-hi:#ff8a66; --bm-l3-lo:#d24a2c;
-  --bm-l4-hi:#ff6f47; --bm-l4-lo:#b5301a;
-  --bm-fib:rgba(110,22,8,.30); --bm-shadow:rgba(0,0,0,.55); --bm-spot:rgba(255,255,255,.07);
-}
-:root[data-theme="light"] .bodymap{
-  --bm-skin-hi:#f4f4f6; --bm-skin-lo:#b9bac0; --bm-gap:#a3a4aa; --bm-under:#adaeb4;
-  --bm-shadow:rgba(0,0,0,.22); --bm-spot:rgba(0,0,0,.05);
+  display:flex;gap:4px;justify-content:center;align-items:flex-start;
+  padding:16px 8px 12px;border-radius:var(--r);
+  background:#212733;
+  --bm-body:#7a8697; --bm-mus:#4a5666; --bm-line:#323c4b;
+  --bm-l1:#e6957c; --bm-l2:#df6c4b; --bm-l3:#cf4a2d; --bm-l4:#b8321b;
 }
 .bm-v{flex:1;min-width:0;height:auto;max-height:min(48vh,360px);overflow:visible}
 .bm-ph{height:200px}                       /* holds the space while the geometry loads */
-/* Muscle definition: a thin darker-grey line between neighbouring shapes (the artwork has
-   no outline path of its own). */
-.bm-v path{stroke:var(--bm-gap);stroke-width:1.8;stroke-linejoin:round}
-.bm-v path.bm-under{fill:var(--bm-under);stroke:var(--bm-under);stroke-width:13;pointer-events:none}
-.bm-m{transition:fill var(--med) var(--ease)}
-.bm-m.sel{stroke:#fff;stroke-width:7}
-:root[data-theme="light"] .bm-m.sel{stroke:#1c1c1e}
+.bm-v path{stroke:var(--bm-line);stroke-width:1.6;stroke-linejoin:round}
+.bm-v path.bm-under{fill:var(--bm-body);stroke:var(--bm-body);stroke-width:13;pointer-events:none}
+.bm-sil{fill:var(--bm-body);stroke:none!important}
+.bm-m{fill:var(--bm-mus);transition:fill var(--med) var(--ease)}
+.bm-m.l1{fill:var(--bm-l1)} .bm-m.l2{fill:var(--bm-l2)} .bm-m.l3{fill:var(--bm-l3)} .bm-m.l4{fill:var(--bm-l4)}
+.bm-m.sel{stroke:#fff;stroke-width:6}
 .bodymap.tappable .bm-m{cursor:pointer}
-.bm-fib{stroke:none!important;pointer-events:none;mix-blend-mode:multiply}
-.bm-fib-l{stroke:var(--bm-fib);stroke-width:1.6}
-.bm-shadow{flood-color:var(--bm-shadow)}
 /* legend swatches in the same ramp as the map */
-.hm-c.bm-lg.l0{background:linear-gradient(135deg,#ececef,#a3a4aa)}
-.hm-c.bm-lg.l1{background:linear-gradient(135deg,#ffc9b6,#ee9478)}
-.hm-c.bm-lg.l2{background:linear-gradient(135deg,#ffa98d,#e26746)}
-.hm-c.bm-lg.l3{background:linear-gradient(135deg,#ff8a66,#d24a2c)}
-.hm-c.bm-lg.l4{background:linear-gradient(135deg,#ff6f47,#b5301a)}
+.hm-c.bm-lg.l0{background:#4a5666}
+.hm-c.bm-lg.l1{background:#e6957c}
+.hm-c.bm-lg.l2{background:#df6c4b}
+.hm-c.bm-lg.l3{background:#cf4a2d}
+.hm-c.bm-lg.l4{background:#b8321b}
 /* bars beside the map follow the muscle colour, not the accent */
-.mrow .bar i{background:linear-gradient(90deg,#ee9478,#d24a2c)}
+.mrow .bar i{background:linear-gradient(90deg,#e6957c,#cf4a2d)}
 
 .mrow{display:flex;align-items:center;gap:9px;padding:5px 0}
 .mrow .nm{flex:1;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
