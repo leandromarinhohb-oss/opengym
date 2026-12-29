@@ -757,32 +757,50 @@ h4.sec{
 .hm-legend .hm-c{width:10px;height:10px}
 
 /* --- muscle map --- */
-/* Reuses the .hm-c level ramp above, so one accent scale means one thing app-wide. */
-/* An untrained muscle is derived from the text colour rather than a fixed surface, so
-   the body keeps the same contrast in both themes — pinned to --surface-2 it was all
-   but invisible on a white card. */
+/* Anatomy-mannequin look: a light-grey figure with soft volume, worked muscles in four
+   steps of muscle red. Fills come from per-shape radial gradients in BodyMap.jsx, whose
+   colours are these variables — so CSS must not set `fill` on the paths themselves. */
 .bodymap{
   display:flex;gap:6px;justify-content:center;align-items:flex-start;
-  --bm-base:color-mix(in srgb,var(--label) 11%,var(--surface));
+  padding:10px 0 6px;border-radius:var(--r);
+  background:radial-gradient(60% 55% at 50% 42%, var(--bm-spot) 0%, transparent 72%);
+  --bm-skin-hi:#ececef; --bm-skin-lo:#a3a4aa; --bm-gap:#828389; --bm-under:#97989e;
+  --bm-l1-hi:#ffc9b6; --bm-l1-lo:#ee9478;
+  --bm-l2-hi:#ffa98d; --bm-l2-lo:#e26746;
+  --bm-l3-hi:#ff8a66; --bm-l3-lo:#d24a2c;
+  --bm-l4-hi:#ff6f47; --bm-l4-lo:#b5301a;
+  --bm-fib:rgba(110,22,8,.30); --bm-shadow:rgba(0,0,0,.55); --bm-spot:rgba(255,255,255,.07);
 }
-.bm-v{flex:1;min-width:0;height:auto;max-height:min(46vh,340px)}
+:root[data-theme="light"] .bodymap{
+  --bm-skin-hi:#f4f4f6; --bm-skin-lo:#b9bac0; --bm-gap:#a3a4aa; --bm-under:#adaeb4;
+  --bm-shadow:rgba(0,0,0,.22); --bm-spot:rgba(0,0,0,.05);
+}
+.bm-v{flex:1;min-width:0;height:auto;max-height:min(48vh,360px);overflow:visible}
 .bm-ph{height:200px}                       /* holds the space while the geometry loads */
-.bm-sil{fill:color-mix(in srgb,var(--label) 18%,var(--surface))}
-.bm-m{fill:var(--bm-base);transition:fill var(--med) var(--ease)}
-.bm-m.l1{fill:color-mix(in srgb,var(--acc) 32%,var(--bm-base))}
-.bm-m.l2{fill:color-mix(in srgb,var(--acc) 56%,var(--bm-base))}
-.bm-m.l3{fill:color-mix(in srgb,var(--acc) 78%,var(--bm-base))}
-.bm-m.l4{fill:var(--acc)}
-.bm-m.sel{stroke:var(--label);stroke-width:7}
+/* Muscle definition: a thin darker-grey line between neighbouring shapes (the artwork has
+   no outline path of its own). */
+.bm-v path{stroke:var(--bm-gap);stroke-width:1.8;stroke-linejoin:round}
+.bm-v path.bm-under{fill:var(--bm-under);stroke:var(--bm-under);stroke-width:13;pointer-events:none}
+.bm-m{transition:fill var(--med) var(--ease)}
+.bm-m.sel{stroke:#fff;stroke-width:7}
+:root[data-theme="light"] .bm-m.sel{stroke:#1c1c1e}
 .bodymap.tappable .bm-m{cursor:pointer}
-/* A hairline in the surface colour separates neighbouring muscles; the artwork has no
-   outline path of its own, so without this the body reads as one flat blob. */
-.bm-v path{stroke:var(--surface);stroke-width:2.5;stroke-linejoin:round}
+.bm-fib{stroke:none!important;pointer-events:none;mix-blend-mode:multiply}
+.bm-fib-l{stroke:var(--bm-fib);stroke-width:1.6}
+.bm-shadow{flood-color:var(--bm-shadow)}
+/* legend swatches in the same ramp as the map */
+.hm-c.bm-lg.l0{background:linear-gradient(135deg,#ececef,#a3a4aa)}
+.hm-c.bm-lg.l1{background:linear-gradient(135deg,#ffc9b6,#ee9478)}
+.hm-c.bm-lg.l2{background:linear-gradient(135deg,#ffa98d,#e26746)}
+.hm-c.bm-lg.l3{background:linear-gradient(135deg,#ff8a66,#d24a2c)}
+.hm-c.bm-lg.l4{background:linear-gradient(135deg,#ff6f47,#b5301a)}
+/* bars beside the map follow the muscle colour, not the accent */
+.mrow .bar i{background:linear-gradient(90deg,#ee9478,#d24a2c)}
 
 .mrow{display:flex;align-items:center;gap:9px;padding:5px 0}
 .mrow .nm{flex:1;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mrow .bar{width:74px;height:5px;border-radius:3px;background:var(--surface-2);flex:none;overflow:hidden}
-.mrow .bar i{display:block;height:100%;background:var(--acc);border-radius:3px}
+.mrow .bar i{display:block;height:100%;border-radius:3px}
 .mrow .v{font-size:12px;color:var(--label-2);min-width:52px;text-align:right;flex:none}
 /* A headline number inside a card — tile weight without a tile around it, for the pair of
    readings at the top of the effort card. */
