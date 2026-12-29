@@ -252,6 +252,25 @@ function GoalSheet({ close }) {
 }
 export const goalSheet = () => ui().openSheet(close => <GoalSheet close={close} />)
 
+/* ============================ display name ============================ */
+function NameSheet({ close }) {
+  const [n, setN] = useState(S().name || '')
+  const save = () => {
+    const v = n.trim().slice(0, 40)
+    if (!v) { toast(t('Enter a name')); return }
+    update(s => { s.name = v }); close(); toast(t('Name saved'))
+  }
+  return <>
+    <h3>{t('Your name')}</h3>
+    <div className="muted small" style={{ marginBottom: 12 }}>{t('Shown in the welcome on Home. Stays on this phone.')}</div>
+    <input className="input" autoFocus maxLength={40} placeholder={t('Your name')} value={n}
+      onChange={e => setN(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') save() }} />
+    <div style={{ height: 14 }} />
+    <Button variant="primary" onClick={save}>{t('Save')}</Button>
+  </>
+}
+export const nameSheet = () => ui().openSheet(close => <NameSheet close={close} />)
+
 /* ============================ exercise detail ============================ */
 // Estimated 1RM for one exercise (issue #18): what the log already implies, plus a calculator
 // for a set you have not done — so the number is reachable before there is any history.

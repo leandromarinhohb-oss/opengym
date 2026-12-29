@@ -20,7 +20,9 @@ export const DEF = {
   // AI Coach (issue: AI enablement). null until the profile opts in — a null namespace is the
   // same app it was before the feature existed, which is what Epic F asks for. Shape and
   // bounds live in lib/coach.js.
-  coach: null
+  coach: null,
+  // Display name for the welcome on Home when there is no account (standalone / mobile / guest).
+  name: ''
 }
 const clone = o => JSON.parse(JSON.stringify(o))
 

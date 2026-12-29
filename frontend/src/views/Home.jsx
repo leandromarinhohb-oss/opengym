@@ -4,7 +4,7 @@ import { useStore } from '../store/useStore.js'
 import { effectiveRoutine, effectiveRoutineId, streakWeeks, lastBW, setsDoneActive } from '../lib/history.js'
 import { fmtNum, fmtDate, todayISO, isoOf, weekKey, DAYS } from '../lib/format.js'
 import { t, dateLocale } from '../lib/i18n.js'
-import { bwSheet, goalSheet, dayOverrideSheet, calendarSheet, startFlow, loadStarterPlan, bwDeltaColor } from '../sheets.jsx'
+import { bwSheet, goalSheet, dayOverrideSheet, calendarSheet, startFlow, loadStarterPlan, bwDeltaColor, nameSheet } from '../sheets.jsx'
 import LineChart from '../components/LineChart.jsx'
 import Icon from '../components/Icon.jsx'
 import { Button } from '../components/ui.jsx'
@@ -36,6 +36,64 @@ function CoachCard({ nav }) {
       </div>
       {ready ? <span className="tag acc">{t('Review')}</span> : <Icon name="chevronRight" className="chev" />}
     </div>
+  </div>
+}
+
+// Welcome at the top of Home: a greeting by name and time of day, what today holds, and a
+// three-number glance at the week. Without an account the name lives in the state (S.name);
+// until one is set the card asks for it instead.
+function Welcome({ S, user, routine, onToday }) {
+  const [draft, setDraft] = useState('')
+  const update = useStore(s => s.update)
+  const name = ((user && user.name) || S.name || '').trim()
+  const first = name.split(/\s+/)[0]
+  const h = new Date().getHours()
+  const greet = h >= 5 && h < 12 ? 'Good morning' : h >= 12 && h < 18 ? 'Good afternoon' : 'Good evening'
+  const today = todayISO()
+  const doneToday = S.workouts.some(w => w.d === today)
+  const wk = S.workouts.filter(w => weekKey(w.d) === weekKey(today)).length
+  const planned = Object.keys(S.week).filter(k => S.week[k] && S.routines.some(r => r.id === S.week[k])).length
+  const lastD = S.workouts.reduce((m, w) => (!m || w.d > m ? w.d : m), null)
+  const ago = lastD ? Math.round((new Date(today + 'T12:00:00') - new Date(lastD + 'T12:00:00')) / 86400000) : null
+  const agoLabel = ago == null ? '—' : ago <= 0 ? t('today') : ago === 1 ? t('yesterday') : t('{0} days ago', ago)
+
+  if (!name && !user) {
+    const save = () => { const v = draft.trim().slice(0, 40); if (v) update(s => { s.name = v }) }
+    return <div className="card welcome">
+      <div className="welcome-ttl">{t(greet)}!</div>
+      <div className="muted small" style={{ margin: '4px 0 12px' }}>{t('What should we call you?')}</div>
+      <div className="row" style={{ gap: 8 }}>
+        <input className="input" style={{ flex: 1 }} maxLength={40} placeholder={t('Your name')} value={draft}
+          onChange={e => setDraft(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') save() }} />
+        <Button variant="primary" style={{ width: 'auto', flex: 'none' }} onClick={save} disabled={!draft.trim()}>{t('Save')}</Button>
+      </div>
+    </div>
+  }
+
+  const status = S.active ? t('Workout in progress: {0}', S.active.name)
+    : doneToday ? t('Today’s workout is done. Nice work!')
+    : routine ? t('Today is {0} day. Let’s go!', routine.name)
+    : t('Rest day today. Recover well.')
+
+  return <div className="card welcome">
+    <div className="row" style={{ gap: 12, alignItems: 'center' }}>
+      <button className="welcome-av" onClick={user ? undefined : nameSheet} aria-label={t('Your name')}>
+        {(first[0] || '?').toUpperCase()}
+      </button>
+      <div style={{ minWidth: 0, flex: 1 }}>
+        <div className="welcome-ttl">{first ? t(greet + ', {0}', first) : t(greet)}</div>
+        <div className="muted small">{status}</div>
+      </div>
+    </div>
+    <div className="welcome-stats">
+      <div><div className="v">{planned ? wk + '/' + planned : wk}</div><div className="l">{t('This week')}</div>
+        {planned > 0 && <div className="welcome-bar"><span style={{ width: Math.min(100, wk / planned * 100) + '%' }} /></div>}</div>
+      <div><div className="v">{t('{0} wk', streakWeeks(S))}</div><div className="l">{t('Streak')}</div></div>
+      <div><div className="v">{agoLabel}</div><div className="l">{t('Last workout')}</div></div>
+    </div>
+    {(S.active || (routine && !doneToday)) && <Button variant="primary" icon={S.active ? 'timer' : 'play'} style={{ marginTop: 12 }} onClick={onToday}>
+      {S.active ? t('Resume') : t('Start {0}', routine.name)}
+    </Button>}
   </div>
 }
 
@@ -78,9 +136,11 @@ export default function Home() {
 
   return <div className="narrow">
     <div className="hdr">
-      <div><h1>{user ? t('Hi {0}', user.name) : 'openGym'}</h1><div className="sub">{today.toLocaleDateString(dateLocale(), { weekday: 'long', day: 'numeric', month: 'long' })}</div></div>
+      <div><h1>openGym</h1><div className="sub">{today.toLocaleDateString(dateLocale(), { weekday: 'long', day: 'numeric', month: 'long' })}</div></div>
       <button className="iconbtn" onClick={() => nav('/settings')} aria-label={t('Settings')}><Icon name="gear" /></button>
     </div>
+
+    <Welcome S={S} user={user} routine={routine} onToday={onToday} />
 
     <div className="card">
       <div className="row between" style={{ marginBottom: 8 }}>
