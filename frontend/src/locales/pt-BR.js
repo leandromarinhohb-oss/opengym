@@ -786,4 +786,5 @@ export default {
   'What should we call you?': 'Como você quer ser chamado?',
   'Name saved': 'Nome salvo',
   'Shown in the welcome on Home. Stays on this phone.': 'Aparece na saudação do Início. Fica só neste celular.',
+  'Gym': 'Academia',
 }
