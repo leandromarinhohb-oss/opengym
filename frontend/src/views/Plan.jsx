@@ -32,11 +32,12 @@ export default function Plan() {
     </div>
     <div className="cols"><div>
       <h4 className="sec">{t('Week schedule')}</h4>
-      <div className="list" style={{ display: 'flex', flexDirection: 'column' }}>
+      <div className="list grouped">
         {[1, 2, 3, 4, 5, 6, 0].map(d => {
           const r = S.routines.find(x => x.id === S.week[d])
-          return <div key={d} className="item" onClick={() => dayAssignSheet(d)}>
-            <div className="grow"><div className="tt">{t(DAYN[d])}</div></div>
+          const isToday = new Date().getDay() === d
+          return <div key={d} className={'item' + (r ? '' : ' rest') + (isToday ? ' today' : '')} onClick={() => dayAssignSheet(d)}>
+            <div className="grow"><div className="tt">{t(DAYN[d])}{isToday && <span className="today-tag">{t('Today')}</span>}</div></div>
             {r ? <span className="tag acc"><Icon name={glyphOf(r.emoji)} />{r.name}</span> : <span className="tag">{t('Rest')}</span>}
             <Icon name="chevronRight" className="chev" /></div>
         })}
