@@ -4,6 +4,7 @@ import { useStore } from '../store/useStore.js'
 import { effectiveRoutine, effectiveRoutineId, streakWeeks, lastBW, setsDoneActive } from '../lib/history.js'
 import { fmtNum, fmtDate, todayISO, isoOf, weekKey, DAYS } from '../lib/format.js'
 import { t, dateLocale } from '../lib/i18n.js'
+import CountUp from '../components/CountUp.jsx'
 import { bwSheet, goalSheet, dayOverrideSheet, calendarSheet, startFlow, loadStarterPlan, bwDeltaColor, nameSheet } from '../sheets.jsx'
 import LineChart from '../components/LineChart.jsx'
 import Icon from '../components/Icon.jsx'
@@ -86,9 +87,9 @@ function Welcome({ S, user, routine, onToday }) {
       </div>
     </div>
     <div className="welcome-stats">
-      <div><div className="v">{planned ? wk + '/' + planned : wk}</div><div className="l">{t('This week')}</div>
+      <div><div className="v"><CountUp value={wk} />{planned ? '/' + planned : ''}</div><div className="l">{t('This week')}</div>
         {planned > 0 && <div className="welcome-bar"><span style={{ width: Math.min(100, wk / planned * 100) + '%' }} /></div>}</div>
-      <div><div className="v">{t('{0} wk', streakWeeks(S))}</div><div className="l">{t('Streak')}</div></div>
+      <div><div className="v"><CountUp value={streakWeeks(S)} format={v => t('{0} wk', v)} /></div><div className="l">{t('Streak')}</div></div>
       <div><div className="v">{agoLabel}</div><div className="l">{t('Last workout')}</div></div>
     </div>
     {(S.active || (routine && !doneToday)) && <Button variant="primary" icon={S.active ? 'timer' : 'play'} style={{ marginTop: 12 }} onClick={onToday}>

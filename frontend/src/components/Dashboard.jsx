@@ -11,6 +11,7 @@ import {
   summary, regionLoad, topLoads, change
 } from '../lib/dashboard.js'
 import Icon from './Icon.jsx'
+import CountUp from './CountUp.jsx'
 import { Segmented } from './ui.jsx'
 
 const compact = n => n >= 10000
@@ -46,7 +47,7 @@ function Bars({ data, fmt, goal, color = 'var(--acc)' }) {
       <div className="dash-val">{showValues && d.v > 0 ? fmt(d.v) : ''}</div>
       <div className="dash-plot">
         {goal > 0 && <div className="dash-goal" style={{ bottom: (goal / max * 100) + '%' }} />}
-        <div className="dash-bar" style={{ height: Math.max(d.v ? 3 : 0, d.v / max * 100) + '%', background: color }} />
+        <div className="dash-bar" style={{ height: Math.max(d.v ? 3 : 0, d.v / max * 100) + '%', background: color, animationDelay: (i * 35) + 'ms' }} />
       </div>
       <div className="dash-lab">{i % step === 0 || i === data.length - 1 ? d.short : ''}</div>
     </div>)}
@@ -84,15 +85,15 @@ export default function Dashboard({ S, onPickExercise }) {
 
     {!ws.length ? <div className="muted small" style={{ marginTop: 14 }}>{t('No workouts in this period yet.')}</div> : <>
       <div className="dash-kpis">
-        <Kpi icon="dumbbell" tint="var(--acc)" label={t('Workouts')} value={sum.workouts} delta={prev && change(sum.workouts, prev.workouts)} />
+        <Kpi icon="dumbbell" tint="var(--acc)" label={t('Workouts')} value={<CountUp value={sum.workouts} />} delta={prev && change(sum.workouts, prev.workouts)} />
         <Kpi icon="checkCircle" tint="var(--blue)" label={t('Attendance')}
-          value={att.rate == null ? '—' : pct(att.rate)}
+          value={att.rate == null ? '—' : <CountUp value={Math.round(att.rate * 100)} format={v => v + '%'} />}
           sub={att.rate == null ? t('No weekly plan') : t('{0} of {1} planned days', att.attended, att.planned) + (att.extra ? ' · ' + t('+{0} extra', att.extra) : '')} />
-        <Kpi icon="clock" tint="var(--orange)" label={t('Total time')} value={sum.minutes ? fmtDur(sum.minutes * 60000) : '—'}
+        <Kpi icon="clock" tint="var(--orange)" label={t('Total time')} value={sum.minutes ? <CountUp value={Math.round(sum.minutes)} format={v => fmtDur(v * 60000)} /> : '—'}
           sub={sum.avgMinutes ? t('avg {0}', fmtDur(sum.avgMinutes * 60000)) : null} />
-        <Kpi icon="barbell" tint="var(--purple)" label={t('Volume')} value={compact(sum.volume) + ' ' + unit} delta={prev && change(sum.volume, prev.volume)} />
-        <Kpi icon="list" tint="var(--teal)" label={t('Sets')} value={sum.sets} delta={prev && change(sum.sets, prev.sets)} />
-        <Kpi icon="trophy" tint="var(--yellow)" label={t('PRs')} value={sum.prs} />
+        <Kpi icon="barbell" tint="var(--purple)" label={t('Volume')} value={<CountUp value={Math.round(sum.volume)} format={v => compact(v) + ' ' + unit} />} delta={prev && change(sum.volume, prev.volume)} />
+        <Kpi icon="list" tint="var(--teal)" label={t('Sets')} value={<CountUp value={sum.sets} />} delta={prev && change(sum.sets, prev.sets)} />
+        <Kpi icon="trophy" tint="var(--yellow)" label={t('PRs')} value={<CountUp value={sum.prs} />} />
       </div>
       {prev && prev.workouts > 0 && <div className="dim small" style={{ marginTop: 6 }}>{t('Arrows compare with the previous {0} days.', range)}</div>}
 
@@ -106,7 +107,7 @@ export default function Dashboard({ S, onPickExercise }) {
       <div className="dash-wd">
         {[1, 2, 3, 4, 5, 6, 0].map((d, i) => <div key={d} className="dash-wd-c">
           <div className="dash-wd-n">{wd[i] || ''}</div>
-          <div className="dash-wd-p"><div className="dash-wd-b" style={{ height: (wd[i] / wdMax * 100) + '%' }} /></div>
+          <div className="dash-wd-p"><div className="dash-wd-b" style={{ height: (wd[i] / wdMax * 100) + '%', animationDelay: (i * 50) + 'ms' }} /></div>
           <div className="dash-lab">{t(DAYS[d])}</div>
         </div>)}
       </div>
@@ -117,9 +118,9 @@ export default function Dashboard({ S, onPickExercise }) {
 
       <h4 className="sec dash-h">{t('Muscles by region')} <span className="dim">· {t('share of sets')}</span></h4>
       <div className="dash-reg">
-        {regions.map(r => <div key={r.key} className="dash-reg-r">
+        {regions.map((r, ri) => <div key={r.key} className="dash-reg-r">
           <div className="dash-reg-n">{t(r.label)}</div>
-          <div className="dash-reg-t"><div className="dash-reg-b" style={{ width: (r.share * 100) + '%' }} /></div>
+          <div className="dash-reg-t"><div className="dash-reg-b" style={{ width: (r.share * 100) + '%', animationDelay: (ri * 70) + 'ms' }} /></div>
           <div className="dash-reg-v">{r.sets ? pct(r.share) : '—'}</div>
         </div>)}
       </div>
