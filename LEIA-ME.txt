@@ -1,0 +1,65 @@
+openGym — já configurado para rodar neste computador
+====================================================
+
+1) Instale o Docker Desktop (uma vez só):
+   https://www.docker.com/products/docker-desktop/
+   Abra o Docker Desktop e espere ele dizer que está pronto.
+
+2) Dê dois cliques em:
+   - Windows: "INICIAR (Windows).bat"
+   - Mac:     "INICIAR (Mac).command"
+     (se o Mac bloquear: clique com o botão direito > Abrir > Abrir)
+
+3) O navegador abre em http://localhost:8080
+   Toque em "Create profile" e crie seu login com passkey
+   (Windows Hello, Touch ID ou a digital).
+   Para o app em português: Configurações (engrenagem) > Idioma >
+   "Português (Brasil)". As instruções dos exercícios continuam em inglês.
+
+Para desligar: "PARAR (Windows).bat" ou "PARAR (Mac).command".
+Depois de iniciado, o app volta sozinho sempre que o Docker Desktop abrir.
+
+Seus dados ficam na pasta "data" — copie essa pasta para fazer backup.
+A configuração fica no arquivo ".env" (pode estar oculto).
+
+----------------------------------------------------
+Usar no iPhone (como app na Tela de Início)
+----------------------------------------------------
+O iPhone precisa acessar este computador por um endereço HTTPS.
+O jeito mais fácil e gratuito é o Tailscale (sem domínio, sem abrir portas):
+
+1) Instale o Tailscale neste computador (https://tailscale.com/download)
+   e no iPhone (App Store, "Tailscale"). Entre com a MESMA conta nos dois.
+
+2) Com o openGym já iniciado, dê dois cliques em:
+   - Windows: "CELULAR (Windows).bat"
+   - Mac:     "CELULAR (Mac).command"
+   Ele descobre o endereço do computador no Tailscale (algo como
+   https://seu-pc.tailXXXX.ts.net), liga o HTTPS e ajusta o openGym.
+   Na primeira vez o Tailscale pode mostrar um link para ativar o HTTPS:
+   abra, confirme e rode o arquivo de novo.
+
+3) No iPhone, com o Tailscale ligado, abra esse endereço no Safari,
+   crie seu perfil e depois: Compartilhar > Adicionar à Tela de Início.
+
+Importante:
+- O computador precisa estar ligado (com o Docker Desktop aberto) para o
+  app funcionar no celular. O Tailscale do iPhone pode ficar sempre ligado.
+- O login (chave de acesso) fica preso ao endereço. Depois do passo 2,
+  use o endereço https://...ts.net também no computador; perfis criados
+  antes em http://localhost:8080 não entram no novo endereço. Se você já
+  tinha treinos, exporte um backup em Configurações antes e importe no
+  perfil novo.
+
+----------------------------------------------------
+Versão só do celular (sem computador) — pasta frontend/dist-standalone
+----------------------------------------------------
+É o openGym rodando inteiro no iPhone: abre sem login, grava tudo no
+próprio celular e funciona sem internet. Não tem Treinador com IA,
+sincronização nem notificações (precisam de servidor).
+Para montar de novo depois de mudar o código:
+   cd frontend && npm install && npm run build:standalone
+O resultado (frontend/dist-standalone) pode ser hospedado em qualquer
+site estático com HTTPS, como o GitHub Pages.
+Como os dados ficam só no celular: em Configurações > Exportar backup,
+salve uma cópia no app Arquivos/iCloud de vez em quando.
