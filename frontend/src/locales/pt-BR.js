@@ -786,4 +786,9 @@ export default {
   'What should we call you?': 'Como você quer ser chamado?',
   'Name saved': 'Nome salvo',
   'Shown in the welcome on Home. Stays on this phone.': 'Aparece na saudação do Início. Fica só neste celular.',
+
+  // --- 3D body ---
+  'Loading 3D model…': 'Carregando modelo 3D…',
+  'Swipe sideways to turn · pinch to zoom · tap a muscle': 'Deslize para os lados para girar · pinça para zoom · toque num músculo',
+  '3D model': 'Modelo 3D',
 }

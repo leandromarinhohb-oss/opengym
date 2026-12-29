@@ -18,6 +18,7 @@ import {
 } from '../lib/effort.js'
 import { Button, Segmented, SelectRow } from '../components/ui.jsx'
 import Dashboard from '../components/Dashboard.jsx'
+import Body3D, { webglOK } from '../components/Body3D.jsx'
 
 // Which muscles the training in a window actually hit — and, the point of the card,
 // which ones it keeps missing. Shading is relative within the window (lib/muscles.js).
@@ -25,6 +26,12 @@ function MuscleBalance({ S }) {
   const [win, setWin] = useState(7)
   const [hard, setHard] = useState(false)
   const [sel, setSel] = useState(null)
+  // 2D map or turnable 3D figure; the choice is remembered on this device. Without WebGL, or
+  // if the model fails to load, the 2D map is shown.
+  const [view, setViewState] = useState(() => { try { return localStorage.getItem('gym_body_view') || '3d' } catch (e) { return '3d' } })
+  const setView = v => { setViewState(v); try { localStorage.setItem('gym_body_view', v) } catch (e) { /* private mode */ } }
+  const [fail3d, setFail3d] = useState(() => !webglOK())
+  const show3d = view === '3d' && !fail3d
   const now = Date.now()
   const inWin = S.workouts.filter(w =>
     win === 0 ? true
@@ -48,11 +55,17 @@ function MuscleBalance({ S }) {
       {rated && <Button size="sm" icon="flame" style={on ? { color: 'var(--yellow)' } : undefined}
         onClick={() => { setHard(h => !h); setSel(null) }}>{on ? t('Hard') : t('All')}</Button>}
     </div>
-    <Segmented className="seg-range" value={win} onChange={v => { setWin(v); setSel(null) }}
-      options={[{ value: 7, label: t('Week') }, { value: 30, label: '30d' }, { value: 90, label: '90d' }, { value: 0, label: t('All') }]} />
+    <div className="row" style={{ gap: 8, alignItems: 'stretch' }}>
+      <Segmented className="seg-range" value={win} onChange={v => { setWin(v); setSel(null) }}
+        options={[{ value: 7, label: t('Week') }, { value: 30, label: '30d' }, { value: 90, label: '90d' }, { value: 0, label: t('All') }]} />
+      {!fail3d && <Segmented className="seg-range seg-view" value={view} onChange={v => { setView(v); setSel(null) }}
+        options={[{ value: '2d', label: '2D' }, { value: '3d', label: '3D' }]} />}
+    </div>
     {inWin.length ? <>
-      <BodyMap className="tappable" load={load} body={S.body} selected={sel}
-        onMuscle={m => setSel(s => (s === m ? null : m))} />
+      {show3d
+        ? <Body3D load={load} selected={sel} onMuscle={m => setSel(s => (s === m ? null : m))} onError={() => setFail3d(true)} />
+        : <BodyMap className="tappable" load={load} body={S.body} selected={sel}
+            onMuscle={m => setSel(s => (s === m ? null : m))} />}
       <BodyMapLegend />
       {sel && <div className="mrow" style={{ borderTop: 'var(--hair) solid var(--sep)', marginTop: 4, paddingTop: 10 }}>
         <span className="nm"><b>{t(MUSCLE_NAME[sel])}</b></span>
@@ -67,6 +80,7 @@ function MuscleBalance({ S }) {
         <h4 className="sec" style={{ marginTop: 12 }}>{on ? t('No hard sets in this period') : t('Not trained in this period')}</h4>
         <div className="mchips">{missed.map(m => <span key={m} className="mchip miss">{t(MUSCLE_NAME[m])}</span>)}</div>
       </>}
+      {show3d && <div className="b3d-credit">{t('3D model')}: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 JP</div>}
       {!missed.length && worked.length > 0 &&
         <div className="muted small" style={{ marginTop: 10 }}>{on
           ? t('Every muscle group got at least one hard set in this period.')

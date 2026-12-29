@@ -67,3 +67,11 @@ and are **not** covered by openGym's AGPL license — they remain under that dat
 The media files are not distributed in this repository; they are downloaded from the upstream
 source on first run. If you redistribute openGym with the media included, review the upstream
 license first.
+
+
+## 3D body model
+
+`frontend/public/models/body.glb` is derived from **BodyParts3D**, © The Database Center for
+Life Science, licensed under Creative Commons Attribution-Share Alike 2.1 Japan
+(https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en). The derived model is distributed
+under the same license. How it was built: `scripts/body3d/`.
