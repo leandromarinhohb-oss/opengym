@@ -1,12 +1,13 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useStore } from '../store/useStore.js'
 import { effectiveRoutine, effectiveRoutineId, streakWeeks, lastBW, setsDoneActive } from '../lib/history.js'
 import { fmtNum, fmtDate, todayISO, isoOf, weekKey, DAYS } from '../lib/format.js'
 import { t, dateLocale } from '../lib/i18n.js'
 import CountUp from '../components/CountUp.jsx'
-import heroLg from '../assets/hero-gym.webp'
-import heroSm from '../assets/hero-gym-540.webp'
+import { createPortal } from 'react-dom'
+import bgLg from '../assets/bg-gym.webp'
+import bgSm from '../assets/bg-gym-640.webp'
 import { bwSheet, goalSheet, dayOverrideSheet, calendarSheet, startFlow, loadStarterPlan, bwDeltaColor, nameSheet } from '../sheets.jsx'
 import LineChart from '../components/LineChart.jsx'
 import Icon from '../components/Icon.jsx'
@@ -40,6 +41,21 @@ function CoachCard({ nav }) {
       {ready ? <span className="tag acc">{t('Review')}</span> : <Icon name="chevronRight" className="chev" />}
     </div>
   </div>
+}
+
+// Full-screen photo behind the whole Home screen. Rendered into <body> (not inside #app,
+// whose entrance animation uses a transform that would trap a fixed element), it stays put
+// while the page scrolls; a dark veil keeps text readable and body.photo-bg lets cards turn
+// slightly translucent so the photo shows through them.
+function PhotoBackdrop() {
+  useEffect(() => {
+    document.body.classList.add('photo-bg')
+    return () => document.body.classList.remove('photo-bg')
+  }, [])
+  return createPortal(
+    <div className="photo-backdrop" aria-hidden="true" style={{ '--bg-sm': `url(${bgSm})`, '--bg-lg': `url(${bgLg})` }} />,
+    document.body
+  )
 }
 
 // Welcome at the top of Home: a greeting by name and time of day, what today holds, and a
@@ -138,13 +154,10 @@ export default function Home() {
   const onToday = () => { if (S.active) nav('/workout'); else if (routine) startFlow(routine.id); else dayOverrideSheet(todayISO()) }
 
   return <div className="narrow">
-    {/* full-bleed photo behind the header; the welcome card overlaps its lower edge */}
-    <div className="hero">
-      <div className="hero-img" role="img" aria-label={t('Gym')} style={{ '--hero-sm': `url(${heroSm})`, '--hero-lg': `url(${heroLg})` }} />
-      <div className="hdr home">
-        <div><h1>openGym</h1><div className="sub">{today.toLocaleDateString(dateLocale(), { weekday: 'long', day: 'numeric', month: 'long' })}</div></div>
-        <button className="iconbtn" onClick={() => nav('/settings')} aria-label={t('Settings')}><Icon name="gear" /></button>
-      </div>
+    <PhotoBackdrop />
+    <div className="hdr home">
+      <div><h1>openGym</h1><div className="sub">{today.toLocaleDateString(dateLocale(), { weekday: 'long', day: 'numeric', month: 'long' })}</div></div>
+      <button className="iconbtn" onClick={() => nav('/settings')} aria-label={t('Settings')}><Icon name="gear" /></button>
     </div>
 
     <Welcome S={S} user={user} routine={routine} onToday={onToday} />
