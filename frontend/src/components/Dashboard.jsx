@@ -77,13 +77,13 @@ export default function Dashboard({ S, onPickExercise }) {
   const unit = S.unit
 
   return <div className="card dash">
-    <div className="row between" style={{ marginBottom: 12 }}>
+    <div className="row between" style={{ marginBottom: 16 }}>
       <h2 style={{ margin: 0 }}>{t('Training dashboard')}</h2>
     </div>
     <Segmented value={range} onChange={setRange} className="dash-seg"
       options={[{ value: 30, label: '30d' }, { value: 90, label: '90d' }, { value: 365, label: t('1Y') }, { value: 0, label: t('All') }]} />
 
-    {!ws.length ? <div className="muted small" style={{ marginTop: 14 }}>{t('No workouts in this period yet.')}</div> : <>
+    {!ws.length ? <div className="muted small" style={{ marginTop: 16 }}>{t('No workouts in this period yet.')}</div> : <>
       <div className="dash-kpis">
         <Kpi icon="dumbbell" tint="var(--acc)" label={t('Workouts')} value={<CountUp value={sum.workouts} />} delta={prev && change(sum.workouts, prev.workouts)} />
         <Kpi icon="checkCircle" tint="var(--blue)" label={t('Attendance')}
@@ -95,7 +95,7 @@ export default function Dashboard({ S, onPickExercise }) {
         <Kpi icon="list" tint="var(--teal)" label={t('Sets')} value={<CountUp value={sum.sets} />} delta={prev && change(sum.sets, prev.sets)} />
         <Kpi icon="trophy" tint="var(--yellow)" label={t('PRs')} value={<CountUp value={sum.prs} />} />
       </div>
-      {prev && prev.workouts > 0 && <div className="dim small" style={{ marginTop: 6 }}>{t('Arrows compare with the previous {0} days.', range)}</div>}
+      {prev && prev.workouts > 0 && <div className="dim small" style={{ marginTop: 8 }}>{t('Arrows compare with the previous {0} days.', range)}</div>}
 
       <h4 className="sec dash-h">{weekly ? t('Workouts per week') : t('Workouts per month')}</h4>
       <Bars data={freq} fmt={v => String(v)} goal={weekly ? perWeek : 0} />

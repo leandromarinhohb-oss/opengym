@@ -40,7 +40,7 @@ export default function RoutineEdit() {
   return <div className="narrow">
     <div className="hdr">
       <button className="iconbtn" onClick={() => nav('/plan')} aria-label={t('Plan')}><Icon name="chevronLeft" /></button>
-      <div style={{ flex: 1, margin: '0 12px' }}>
+      <div style={{ flex: 1, margin: '0 16px' }}>
         <input className="input" defaultValue={r.name} style={{ fontWeight: 600, fontSize: 20, letterSpacing: '-.021em' }}
           onChange={e => update(s => { s.routines.find(x => x.id === id).name = e.target.value.trim() || t('Routine') })} />
       </div>
@@ -52,7 +52,7 @@ export default function RoutineEdit() {
         value={r.prog || 'linear'} onChange={v => update(s => { s.routines.find(x => x.id === id).prog = v })}
         options={POLICIES_FOR.reps.map(p => ({ value: p, label: t(POLICY_NAME[p]), subtitle: t(POLICY_DESC[p]) }))} />
     </div>
-    <div className="small dim" style={{ margin: '-10px 2px 16px' }}>
+    <div className="small dim" style={{ margin: '-8px 2px 16px' }}>
       {t('Applies to every exercise in this routine that does not set its own rule.')}
     </div>
 
@@ -84,7 +84,7 @@ export default function RoutineEdit() {
     {r.ex.length > 0 && (() => {
       const load = loadOfRoutine(r)
       const { worked } = rankOf(load)
-      return <div className="card" style={{ marginTop: 12 }}>
+      return <div className="card" style={{ marginTop: 16 }}>
         <h2>{t('What this session hits')}</h2>
         <BodyMap load={load} body={S.body} />
         <div className="mchips">
@@ -93,9 +93,9 @@ export default function RoutineEdit() {
       </div>
     })()}
 
-    <div className="small dim row" style={{ margin: '10px 2px', gap: 5 }}><Icon name="link" style={{ fontSize: 13 }} />{t('Tap the link button on an exercise to superset it with the one above — you’ll do them back-to-back.')}</div>
+    <div className="small dim row" style={{ margin: '8px 2px', gap: 4 }}><Icon name="link" style={{ fontSize: 13 }} />{t('Tap the link button on an exercise to superset it with the one above — you’ll do them back-to-back.')}</div>
     <Button variant="primary" onClick={() => exercisePicker(ex => exConfigSheet(ex, null, cfg => edit(x => { x.push({ id: ex.id, ...cfg }) }), null, r))} icon="plus">{t('Add exercise')}</Button>
-    <div style={{ height: 10 }} />
+    <div style={{ height: 8 }} />
     <Button variant="danger" onClick={() => confirmSheet({
       title: t('Delete routine?'), message: t('“{0}” and its exercises will be removed.', r.name), confirmText: t('Delete'), danger: true,
       onConfirm: () => {

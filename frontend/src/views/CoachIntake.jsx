@@ -87,14 +87,14 @@ export default function CoachIntake() {
   return <div className="narrow">
     <div className="hdr">
       <button className="iconbtn" onClick={() => step ? setStep(step - 1) : nav('/coach')} aria-label={t('Back')}><Icon name="chevronLeft" /></button>
-      <div style={{ flex: 1, marginLeft: 10 }}>
+      <div style={{ flex: 1, marginLeft: 8 }}>
         <h1>{editing ? t('Coach profile') : t('Your plan')}</h1>
         <div className="sub">{t('Step {0} of {1}', step + 1, STEPS.length)}</div>
       </div>
     </div>
 
     {/* progress rail — the wizard's only chrome; six dots read faster than "1 of 6" alone */}
-    <div className="row" style={{ gap: 5, marginBottom: 14 }}>
+    <div className="row" style={{ gap: 4, marginBottom: 16 }}>
       {STEPS.map((s, i) => <div key={s} style={{
         height: 3, flex: 1, borderRadius: 2,
         background: i <= step ? 'var(--acc)' : 'var(--surface-3)'
@@ -123,7 +123,7 @@ export default function CoachIntake() {
         <h2 style={{ marginTop: 0 }}>{t('How many days a week?')}</h2>
         <Segmented options={[2, 3, 4, 5, 6].map(n => ({ value: n, label: String(n) }))}
           value={p.daysPerWeek} onChange={v => set({ daysPerWeek: v })} />
-        <div className="muted small" style={{ margin: '14px 0 8px' }}>{t('Which days suit you? (optional)')}</div>
+        <div className="muted small" style={{ margin: '16px 0 8px' }}>{t('Which days suit you? (optional)')}</div>
         <div className="week">
           {[1, 2, 3, 4, 5, 6, 0].map(d => <div key={d} className={'wday' + (p.preferredDays.includes(d) ? ' today' : '')}
             onClick={() => toggleDay(d)} style={{ cursor: 'pointer' }}>
@@ -137,13 +137,13 @@ export default function CoachIntake() {
         <h2 style={{ marginTop: 0 }}>{t('How long is a session?')}</h2>
         <Segmented options={SESSION_MIN.map(n => ({ value: n, label: n + ' ' + t('min') }))}
           value={p.sessionMin} onChange={v => set({ sessionMin: v })} />
-        <div className="muted small" style={{ marginTop: 12 }}>{t('The Coach fits the volume to the time you actually have, including rest between sets.')}</div>
+        <div className="muted small" style={{ marginTop: 16 }}>{t('The Coach fits the volume to the time you actually have, including rest between sets.')}</div>
       </>}
 
       {key === 'equipment' && <>
         <h2 style={{ marginTop: 0 }}>{t('What can you train with?')}</h2>
-        <div className="muted small" style={{ marginBottom: 10 }}>{t('Pick everything you have access to. Leave it empty and the Coach will use the whole library.')}</div>
-        <div className="row" style={{ flexWrap: 'wrap', gap: 7 }}>
+        <div className="muted small" style={{ marginBottom: 8 }}>{t('Pick everything you have access to. Leave it empty and the Coach will use the whole library.')}</div>
+        <div className="row" style={{ flexWrap: 'wrap', gap: 8 }}>
           {EQUIPMENT.map(e => <button key={e} className={'chip' + (p.equipment.includes(e) ? ' on' : '')}
             onClick={() => toggleEq(e)} style={{ textTransform: 'capitalize' }}>{e}</button>)}
         </div>
@@ -151,7 +151,7 @@ export default function CoachIntake() {
 
       {key === 'limits' && <>
         <h2 style={{ marginTop: 0 }}>{t('Anything to work around?')}</h2>
-        <div className="muted small" style={{ marginBottom: 10 }}>
+        <div className="muted small" style={{ marginBottom: 8 }}>
           {t('Injuries, joints that complain, movements you cannot do, or practical limits like training at 6am in a flat.')}
         </div>
         <TextArea rows={4} maxLength={600} value={p.limitations} onChange={e => set({ limitations: e.target.value })}
@@ -163,16 +163,16 @@ export default function CoachIntake() {
 
       {key === 'extras' && <>
         <h2 style={{ marginTop: 0 }}>{t('Anything else?')}</h2>
-        <div className="muted small" style={{ marginBottom: 6 }}>{t('Exercises you love')}</div>
+        <div className="muted small" style={{ marginBottom: 8 }}>{t('Exercises you love')}</div>
         <TextArea rows={2} maxLength={300} value={p.likes} onChange={e => set({ likes: e.target.value })} placeholder={t('e.g. “deadlifts, anything with a kettlebell”')} />
-        <div className="muted small" style={{ margin: '12px 0 6px' }}>{t('Exercises you would rather not')}</div>
+        <div className="muted small" style={{ margin: '16px 0 8px' }}>{t('Exercises you would rather not')}</div>
         <TextArea rows={2} maxLength={300} value={p.dislikes} onChange={e => set({ dislikes: e.target.value })} placeholder={t('e.g. “I hate lunges”')} />
-        <div className="muted small" style={{ margin: '12px 0 6px' }}>{t('Anything you want the Coach to know')}</div>
+        <div className="muted small" style={{ margin: '16px 0 8px' }}>{t('Anything you want the Coach to know')}</div>
         <TextArea rows={3} maxLength={600} value={p.notes} onChange={e => set({ notes: e.target.value })} placeholder={t('e.g. “I want visible arms progress by spring”')} />
       </>}
     </div>
 
-    <div className="row" style={{ gap: 10 }}>
+    <div className="row" style={{ gap: 8 }}>
       {step > 0 && <Button onClick={() => setStep(step - 1)} style={{ flex: 1 }}>{t("Back")}</Button>}
       {!last
         ? <Button variant="primary" style={{ flex: 1 }} disabled={!canNext} onClick={() => setStep(step + 1)}>{t('Next')}</Button>
@@ -180,7 +180,7 @@ export default function CoachIntake() {
           {editing ? t('Save') : t('Build my plan')}
         </Button>}
     </div>
-    {!canNext && <div className="dim small" style={{ textAlign: 'center', marginTop: 10 }}>{t('Pick a goal and where you are starting from to continue.')}</div>}
-    <div style={{ height: 20 }} />
+    {!canNext && <div className="dim small" style={{ textAlign: 'center', marginTop: 8 }}>{t('Pick a goal and where you are starting from to continue.')}</div>}
+    <div style={{ height: 24 }} />
   </div>
 }

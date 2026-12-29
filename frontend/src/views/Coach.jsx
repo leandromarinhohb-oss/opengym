@@ -89,7 +89,7 @@ export default function Coach() {
   return <div className="narrow">
     <div className="hdr">
       <button className="iconbtn" onClick={() => nav('/plan')} aria-label={t('Back')}><Icon name="chevronLeft" /></button>
-      <div style={{ flex: 1, marginLeft: 10 }}>
+      <div style={{ flex: 1, marginLeft: 8 }}>
         <h1>{t('Coach')}</h1>
         <div className="sub">{t('Plan design and reviews, from your own training')}</div>
       </div>
@@ -101,13 +101,13 @@ export default function Coach() {
         <StatusCard job={job} pending={pending} nav={nav} />
 
         {!job && !pending && <div className="card">
-          <h2 style={{ margin: '0 0 6px' }}>{t('Ask for a review')}</h2>
-          <div className="muted small" style={{ marginBottom: 10 }}>
+          <h2 style={{ margin: '0 0 8px' }}>{t('Ask for a review')}</h2>
+          <div className="muted small" style={{ marginBottom: 8 }}>
             {t('The Coach reads what you have actually logged since its last look and suggests changes to your plan — each one with its reason.')}
           </div>
           <TextArea rows={2} value={note} maxLength={1000} onChange={e => setNote(e.target.value)}
             placeholder={t('Anything it should know? (optional) — e.g. “right shoulder pinches on overhead work”')} />
-          <div style={{ height: 10 }} />
+          <div style={{ height: 8 }} />
           <Button variant="primary" icon="sparkles" disabled={busy} onClick={askReview}>{t('Ask for a review')}</Button>
           {cap?.limit > 0 && <div className="dim small" style={{ marginTop: 8, textAlign: 'center' }}>
             {t('{0} of {1} Coach runs used today', cap.used, cap.limit)}
@@ -115,7 +115,7 @@ export default function Coach() {
         </div>}
 
         {!S.routines.length && <div className="card">
-          <div className="muted small" style={{ marginBottom: 10 }}>{t('No plan yet — the Coach can build you one from a few questions.')}</div>
+          <div className="muted small" style={{ marginBottom: 8 }}>{t('No plan yet — the Coach can build you one from a few questions.')}</div>
           <Button variant="primary" icon="sparkles" onClick={() => nav('/coach/intake')}>{t('Let the Coach build my plan')}</Button>
         </div>}
 
@@ -161,7 +161,7 @@ function ConsentCard({ onDone }) {
 
   const open = () => openSheet(close => <>
     <h3>{t('Before the Coach starts')}</h3>
-    <div className="muted small" style={{ lineHeight: 1.5, marginBottom: 12 }}>
+    <div className="muted small" style={{ lineHeight: 1.5, marginBottom: 16 }}>
       {t('When you ask for a plan or a review, this instance sends the following to {0}, running on this server under the instance owner’s account.',
         info?.providerLabel || config?.coach?.providerLabel || t('the configured AI provider'))}
     </div>
@@ -174,24 +174,24 @@ function ConsentCard({ onDone }) {
         </div>
       })}
     </div>
-    <div className="dim small" style={{ lineHeight: 1.5, display: 'grid', gap: 8, marginTop: 12 }}>
+    <div className="dim small" style={{ lineHeight: 1.5, display: 'grid', gap: 8, marginTop: 16 }}>
       <div>{t('Your name, your sign-in details and everything else about your account stay here. Other people’s data is never included.')}</div>
       <div>{t('Nothing the Coach suggests is applied on its own — you review every change and can undo it afterwards.')}</div>
       <div>{t('You can turn this off at any time, which also discards anything the Coach is holding for you.')}</div>
       <div style={{ color: 'var(--yellow)' }}>{t('The Coach is not a doctor or a physiotherapist. If something hurts, ask a professional.')}</div>
     </div>
-    <div style={{ height: 14 }} />
+    <div style={{ height: 16 }} />
     <Button variant="primary" onClick={() => { close(); agree() }}>{t('I understand — turn the Coach on')}</Button>
     <div style={{ height: 8 }} />
     <Button onClick={close}>{t('Not now')}</Button>
   </>)
 
   return <div className="card">
-    <div className="row" style={{ gap: 10, marginBottom: 6 }}>
+    <div className="row" style={{ gap: 8, marginBottom: 8 }}>
       <span className="lrow-i" style={{ '--tint': 'var(--acc)' }}><Icon name="sparkles" /></span>
       <div className="big" style={{ fontSize: 20 }}>{t('Meet the Coach')}</div>
     </div>
-    <div className="muted small" style={{ marginBottom: 12, lineHeight: 1.5 }}>
+    <div className="muted small" style={{ marginBottom: 16, lineHeight: 1.5 }}>
       {t('An AI coach that can design your plan and adjust it from what you actually log. It runs on this server, it never changes anything without your say-so, and it is off until you turn it on.')}
     </div>
     <Button variant="primary" icon="sparkles" onClick={open}>{t('See what it would use')}</Button>
@@ -202,7 +202,7 @@ function ConsentCard({ onDone }) {
 
 function StatusCard({ job, pending, nav }) {
   if (job) return <div className="card">
-    <div className="row" style={{ gap: 10 }}>
+    <div className="row" style={{ gap: 8 }}>
       <span className="lrow-i" style={{ background: 'var(--orange)' }}><Icon name="sparkles" /></span>
       <div>
         <div style={{ fontWeight: 600 }}>{t('The Coach is thinking…')}</div>
@@ -213,7 +213,7 @@ function StatusCard({ job, pending, nav }) {
 
   if (pending) return <div className="card" style={{ borderColor: 'var(--acc)' }}>
     <div className="today-row" onClick={() => nav('/coach/proposal')}>
-      <div className="row" style={{ gap: 9, minWidth: 0 }}>
+      <div className="row" style={{ gap: 8, minWidth: 0 }}>
         <span className="lrow-i" style={{ background: 'var(--acc)' }}><Icon name="clipboard" /></span>
         <div style={{ minWidth: 0 }}>
           <div className="lbl2">{pending.kind === 'create' ? t('Your plan is ready') : t('Suggestions ready')}</div>
@@ -277,12 +277,12 @@ function LogCard({ coach }) {
 
   const detail = e => openSheet(close => <>
     <h3>{e.kind === 'create' ? t('Plan from the Coach') : e.kind === 'revert' ? t('Undo') : t('Coach review')}</h3>
-    <div className="dim small" style={{ marginBottom: 10 }}>{fmtDate(new Date(e.at).toISOString().slice(0, 10), true)}</div>
-    {e.summary && <div className="muted small" style={{ lineHeight: 1.5, marginBottom: 12 }}>{e.summary}</div>}
-    {!!e.evidence?.sessions && <div className="dim small" style={{ marginBottom: 10 }}>
+    <div className="dim small" style={{ marginBottom: 8 }}>{fmtDate(new Date(e.at).toISOString().slice(0, 10), true)}</div>
+    {e.summary && <div className="muted small" style={{ lineHeight: 1.5, marginBottom: 16 }}>{e.summary}</div>}
+    {!!e.evidence?.sessions && <div className="dim small" style={{ marginBottom: 8 }}>
       {t('Based on {0} sessions', e.evidence.sessions)}{e.evidence.from ? ' · ' + fmtDate(e.evidence.from) + ' – ' + fmtDate(e.evidence.to) : ''}
     </div>}
-    {(e.decisions || []).map(d => <div key={d.id} className="row between" style={{ padding: '8px 2px', borderBottom: '1px solid var(--sep)', gap: 10 }}>
+    {(e.decisions || []).map(d => <div key={d.id} className="row between" style={{ padding: '8px 2px', borderBottom: '1px solid var(--sep)', gap: 8 }}>
       <div style={{ minWidth: 0 }}>
         <div className="small" style={{ fontWeight: 600 }}>{changeTitle(d)}</div>
         {d.why && <div className="dim" style={{ fontSize: '.72rem', lineHeight: 1.4 }}>{d.why}</div>}
@@ -291,8 +291,8 @@ function LogCard({ coach }) {
         {d.status === 'accepted' ? t('applied') : t('declined')}
       </span>
     </div>)}
-    {(e.notes || []).map((n, i) => <div key={i} className="muted small" style={{ marginTop: 10, lineHeight: 1.5 }}>💬 {n}</div>)}
-    <div style={{ height: 10 }} />
+    {(e.notes || []).map((n, i) => <div key={i} className="muted small" style={{ marginTop: 8, lineHeight: 1.5 }}>💬 {n}</div>)}
+    <div style={{ height: 8 }} />
   </>)
 
   return <>

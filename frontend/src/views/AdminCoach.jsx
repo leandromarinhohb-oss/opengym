@@ -54,7 +54,7 @@ export default function AdminCoach() {
   if (!d) return <div className="card"><div className="muted small">Loading Coach status…</div></div>
 
   if (d.disabledByEnv) return <div className="card">
-    <h2 style={{ margin: '0 0 6px' }}>AI Coach</h2>
+    <h2 style={{ margin: '0 0 8px' }}>AI Coach</h2>
     <div className="muted small">Force-disabled by <code>COACH_DISABLED</code> in the environment. Remove it to configure the Coach here.</div>
   </div>
 
@@ -71,7 +71,7 @@ export default function AdminCoach() {
     {!d.enabled && <div className="muted small">Off. Users see no Coach anywhere in the app.</div>}
 
     {d.enabled && <>
-      <div className="tiles" style={{ textAlign: 'left', marginBottom: 10 }}>
+      <div className="tiles" style={{ textAlign: 'left', marginBottom: 8 }}>
         <div className="tile"><div className="l">Runtime</div>
           <div className="v" style={{ fontSize: '.9rem', color: d.runtime.ok ? 'var(--green)' : 'var(--red)' }}>{d.runtime.ok ? 'ready' : 'missing'}</div></div>
         <div className="tile"><div className="l">Credential</div>
@@ -85,7 +85,7 @@ export default function AdminCoach() {
 
       {/* provider */}
       <h4 className="sec" style={{ marginTop: 4 }}>Provider</h4>
-      <div className="row" style={{ flexWrap: 'wrap', gap: 7, marginBottom: 10 }}>
+      <div className="row" style={{ flexWrap: 'wrap', gap: 8, marginBottom: 8 }}>
         {d.providers.map(p => <button key={p.id} className={'chip' + (p.id === d.provider ? ' on' : '')}
           disabled={busy} onClick={() => patch({ provider: p.id })}>{p.label}</button>)}
       </div>
@@ -122,7 +122,7 @@ export default function AdminCoach() {
 
       {/* limits */}
       <h4 className="sec">Limits</h4>
-      <div className="row" style={{ gap: 10, flexWrap: 'wrap', marginBottom: 4 }}>
+      <div className="row" style={{ gap: 8, flexWrap: 'wrap', marginBottom: 4 }}>
         <label className="small muted">Per user / day
           <input className="num" type="number" min="0" max="200" defaultValue={d.caps.perProfileDaily} style={{ width: 70, marginLeft: 8 }}
             onBlur={e => patch({ caps: { ...d.caps, perProfileDaily: +e.target.value } })} /></label>
@@ -130,7 +130,7 @@ export default function AdminCoach() {
           <input className="num" type="number" min="0" max="5000" defaultValue={d.caps.instanceDaily} style={{ width: 70, marginLeft: 8 }}
             onBlur={e => patch({ caps: { ...d.caps, instanceDaily: +e.target.value } })} /></label>
       </div>
-      <div className="dim small" style={{ marginBottom: 10 }}>0 = no limit. Every job is one session on your provider account.</div>
+      <div className="dim small" style={{ marginBottom: 8 }}>0 = no limit. Every job is one session on your provider account.</div>
 
       <h4 className="sec">Model</h4>
       <TextField defaultValue={d.model || ''} placeholder="(the provider default)"
@@ -144,7 +144,7 @@ export default function AdminCoach() {
 
       {!!d.recent?.length && <>
         <h4 className="sec">Recent jobs</h4>
-        {d.recent.slice(0, 8).map((e, i) => <div key={i} className="row between" style={{ padding: '5px 2px', borderBottom: '1px solid var(--sep)' }}>
+        {d.recent.slice(0, 8).map((e, i) => <div key={i} className="row between" style={{ padding: '4px 2px', borderBottom: '1px solid var(--sep)' }}>
           <span className="small">{e.kind}{e.trigger === 'scheduled' ? ' · scheduled' : ''}</span>
           <span className="dim" style={{ fontSize: '.72rem' }}>
             <span style={{ color: e.outcome === 'failed' ? 'var(--red)' : e.outcome === 'ready' ? 'var(--acc)' : undefined }}>{e.outcome}</span>
@@ -183,11 +183,11 @@ function SetupTokenSheet({ close, onDone, label }) {
 
   return <>
     <h3>Connect {label}</h3>
-    <div className="muted small" style={{ lineHeight: 1.5, marginBottom: 12 }}>
+    <div className="muted small" style={{ lineHeight: 1.5, marginBottom: 16 }}>
       On a trusted computer where you use Claude Code, run <code>claude setup-token</code>, complete its normal browser sign-in, then paste the token it prints here. This app never opens or handles Claude's authorization flow.
     </div>
     <TextField value={token} autoFocus type="password" placeholder="paste setup token" onChange={e => setToken(e.target.value)} />
-    <div style={{ height: 12 }} />
+    <div style={{ height: 16 }} />
     <Button variant="primary" disabled={busy || !token.trim()} onClick={save}>Save and test</Button>
     <div style={{ height: 8 }} />
   </>
@@ -233,14 +233,14 @@ function ChatGPTLoginSheet({ close, onDone, label }) {
   const waiting = ['starting', 'pending'].includes(login?.state)
   return <>
     <h3>Connect {label}</h3>
-    <div className="muted small" style={{ lineHeight: 1.5, marginBottom: 12 }}>
+    <div className="muted small" style={{ lineHeight: 1.5, marginBottom: 16 }}>
       This starts Codex&apos;s official ChatGPT device-code sign-in inside the private Coach runtime. On your iPad or another trusted browser, open the link and enter the one-time code it shows. No API key is used or stored by OpenGym.
     </div>
     {!waiting && login?.state !== 'connected' && <Button variant="primary" disabled={busy} onClick={start}>Start device sign-in</Button>}
     {waiting && <div className="small muted" style={{ marginBottom: 8 }}>Waiting for ChatGPT sign-in…</div>}
-    {login?.instructions && <pre className="small" style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', padding: 10, margin: '10px 0', border: '1px solid var(--sep)', borderRadius: 8, background: 'var(--bg)' }}>{login.instructions}</pre>}
-    {login?.state === 'failed' && <div className="small" style={{ color: 'var(--red)', marginTop: 10 }}>{login.error || 'ChatGPT sign-in did not complete. Start it again.'}</div>}
-    <div className="dim small" style={{ marginTop: 12, lineHeight: 1.5 }}>
+    {login?.instructions && <pre className="small" style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', padding: 8, margin: '8px 0', border: '1px solid var(--sep)', borderRadius: 8, background: 'var(--bg)' }}>{login.instructions}</pre>}
+    {login?.state === 'failed' && <div className="small" style={{ color: 'var(--red)', marginTop: 8 }}>{login.error || 'ChatGPT sign-in did not complete. Start it again.'}</div>}
+    <div className="dim small" style={{ marginTop: 16, lineHeight: 1.5 }}>
       Codex stores its refreshable CLI login cache in this server&apos;s private Coach volume. It is treated like a password and is never shown in this app.
     </div>
     <div style={{ height: 8 }} />
@@ -261,11 +261,11 @@ function ApiKeySheet({ close, onDone, label }) {
   }
   return <>
     <h3>{label} API key</h3>
-    <div className="muted small" style={{ lineHeight: 1.5, marginBottom: 12 }}>
+    <div className="muted small" style={{ lineHeight: 1.5, marginBottom: 16 }}>
       Stored encrypted on this server and passed to the provider runtime only while a job runs. It is never shown again and never leaves the server.
     </div>
     <TextField value={key} autoFocus type="password" placeholder="sk-…" onChange={e => setKey(e.target.value)} />
-    <div style={{ height: 12 }} />
+    <div style={{ height: 16 }} />
     <Button variant="primary" disabled={busy || !key.trim()} onClick={save}>Save key</Button>
     <div style={{ height: 8 }} />
   </>

@@ -24,7 +24,7 @@ function CoachCard({ nav }) {
   const ready = !!pending
   return <div className="card" style={ready ? { borderColor: 'var(--acc)' } : null}>
     <div className="today-row" onClick={() => nav(ready ? '/coach/proposal' : '/coach')}>
-      <div className="row" style={{ gap: 9, minWidth: 0 }}>
+      <div className="row" style={{ gap: 8, minWidth: 0 }}>
         <span className="lrow-i" style={{ background: ready ? 'var(--acc)' : 'var(--orange)' }}><Icon name="sparkles" /></span>
         <div style={{ minWidth: 0 }}>
           <div className="lbl2">{t('Coach')}</div>
@@ -62,7 +62,7 @@ function Welcome({ S, user, routine, onToday }) {
     const save = () => { const v = draft.trim().slice(0, 40); if (v) update(s => { s.name = v }) }
     return <div className="card welcome">
       <div className="welcome-ttl">{t(greet)}!</div>
-      <div className="muted small" style={{ margin: '4px 0 12px' }}>{t('What should we call you?')}</div>
+      <div className="muted small" style={{ margin: '4px 0 16px' }}>{t('What should we call you?')}</div>
       <div className="row" style={{ gap: 8 }}>
         <input className="input" style={{ flex: 1 }} maxLength={40} placeholder={t('Your name')} value={draft}
           onChange={e => setDraft(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') save() }} />
@@ -77,7 +77,7 @@ function Welcome({ S, user, routine, onToday }) {
     : t('Rest day today. Recover well.')
 
   return <div className="card welcome">
-    <div className="row" style={{ gap: 12, alignItems: 'center' }}>
+    <div className="row" style={{ gap: 16, alignItems: 'center' }}>
       <button className="welcome-av" onClick={user ? undefined : nameSheet} aria-label={t('Your name')}>
         {(first[0] || '?').toUpperCase()}
       </button>
@@ -92,7 +92,7 @@ function Welcome({ S, user, routine, onToday }) {
       <div><div className="v"><CountUp value={streakWeeks(S)} format={v => t('{0} wk', v)} /></div><div className="l">{t('Streak')}</div></div>
       <div><div className="v">{agoLabel}</div><div className="l">{t('Last workout')}</div></div>
     </div>
-    {(S.active || (routine && !doneToday)) && <Button variant="primary" icon={S.active ? 'timer' : 'play'} style={{ marginTop: 12 }} onClick={onToday}>
+    {(S.active || (routine && !doneToday)) && <Button variant="primary" icon={S.active ? 'timer' : 'play'} style={{ marginTop: 16 }} onClick={onToday}>
       {S.active ? t('Resume') : t('Start {0}', routine.name)}
     </Button>}
   </div>
@@ -151,7 +151,7 @@ export default function Home() {
       </div>
       <div className="week">{strip}</div>
       <div className="today-row" onClick={onToday}>
-        <div className="row" style={{ gap: 9, minWidth: 0 }}>
+        <div className="row" style={{ gap: 8, minWidth: 0 }}>
           <span className="lrow-i" style={{ background: S.active ? 'var(--orange)' : routine ? 'var(--acc)' : 'var(--surface-3)' }}>
             <Icon name={S.active ? 'timer' : routine ? glyphOf(routine.emoji) : 'moon'} />
           </span>
@@ -169,11 +169,11 @@ export default function Home() {
 
     {!S.routines.length && !S.active && (
       <div className="card">
-        <div className="row" style={{ gap: 10, marginBottom: 6 }}>
+        <div className="row" style={{ gap: 8, marginBottom: 8 }}>
           <span className="lrow-i"><Icon name="sparkles" /></span>
           <div className="big" style={{ fontSize: 22 }}>{t('Welcome!')}</div>
         </div>
-        <div className="muted small" style={{ marginBottom: 12 }}>{t('Set up your weekly routine to get going — or load a ready-made Push / Pull / Legs plan.')}</div>
+        <div className="muted small" style={{ marginBottom: 16 }}>{t('Set up your weekly routine to get going — or load a ready-made Push / Pull / Legs plan.')}</div>
         {coachOn && <>
           <Button variant="primary" icon="sparkles" onClick={() => nav(hasConsent(S) ? '/coach/intake' : '/coach')}>{t('Let the Coach build it')}</Button>
           <div style={{ height: 8 }} />
@@ -184,7 +184,7 @@ export default function Home() {
     )}
 
     <div className="card">
-      <div className="row between" style={{ marginBottom: 6 }}>
+      <div className="row between" style={{ marginBottom: 8 }}>
         <h2 style={{ margin: 0 }}>{t('Body weight')}</h2>
         <div className="row" style={{ gap: 8 }}>
           <Button size="sm" icon="target" style={S.targetW ? { color: 'var(--yellow)' } : undefined} onClick={goalSheet}>{S.targetW ? fmtNum(S.targetW) : t('Goal')}</Button>
@@ -204,7 +204,7 @@ export default function Home() {
           <span className="dim small" style={{ marginLeft: 'auto' }}>{fmtDate(bw.d, true)}</span>
         </div>
         {S.targetW && (
-          <div className="small row" style={{ color: 'var(--yellow)', marginTop: 4, gap: 5 }}>
+          <div className="small row" style={{ color: 'var(--yellow)', marginTop: 4, gap: 4 }}>
             <Icon name="target" style={{ fontSize: 13 }} />
             <span>{t('Goal')} {fmtNum(S.targetW)} {S.unit} · {Math.abs(S.targetW - bw.w) < 0.05 ? t('reached!') : t(S.targetW > bw.w ? '{0} to gain' : '{0} to lose', fmtNum(Math.abs(S.targetW - bw.w)) + ' ' + S.unit)}</span>
           </div>
@@ -216,7 +216,7 @@ export default function Home() {
     <div className="card tappable" style={{ cursor: 'pointer' }} onClick={() => calendarSheet()}>
       <div className="row between">
         <div>
-          <div className="row" style={{ gap: 7, fontSize: 22, fontWeight: 600, letterSpacing: '-.021em' }}>
+          <div className="row" style={{ gap: 8, fontSize: 22, fontWeight: 600, letterSpacing: '-.021em' }}>
             <Icon name="flame" style={{ color: 'var(--orange)' }} />
             {t('{0} week streak', streakWeeks(S))}
           </div>

@@ -90,15 +90,15 @@ function CreatedPlan({ p, S, update, toast, nav, refresh }) {
         <h2 style={{ margin: 0 }}>{r.emoji} {r.name}</h2>
         <span className="dim small">{t('{0} exercises', r.ex.length)}</span>
       </div>
-      {!!r.why && <div className="dim small" style={{ marginBottom: 10, lineHeight: 1.5 }}>{r.why}</div>}
+      {!!r.why && <div className="dim small" style={{ marginBottom: 8, lineHeight: 1.5 }}>{r.why}</div>}
       {r.ex.map((e, i) => <div key={i} style={{ padding: '8px 0', borderTop: i ? '1px solid var(--sep)' : 'none' }}>
         <div className="row between">
           <span className="small capitalize" style={{ fontWeight: 500 }}>{exName(e.id)}</span>
           <span className="small muted" style={{ whiteSpace: 'nowrap' }}>{exLine(e, S.unit)}</span>
         </div>
-        {!!e.why && <div className="dim" style={{ fontSize: '.72rem', marginTop: 3, lineHeight: 1.4 }}>{e.why}</div>}
+        {!!e.why && <div className="dim" style={{ fontSize: '.72rem', marginTop: 4, lineHeight: 1.4 }}>{e.why}</div>}
       </div>)}
-      <div style={{ marginTop: 10 }}><BodyMap load={loadOfRoutine(r)} body={S.body} /></div>
+      <div style={{ marginTop: 8 }}><BodyMap load={loadOfRoutine(r)} body={S.body} /></div>
     </div>)}
 
     <div className="card">
@@ -112,11 +112,11 @@ function CreatedPlan({ p, S, update, toast, nav, refresh }) {
     </div>
 
     <div className="card">
-      <h2 style={{ margin: '0 0 6px' }}>{t('Want something different?')}</h2>
-      <div className="muted small" style={{ marginBottom: 10 }}>{t('Say it in your own words and the Coach will revise the whole plan.')}</div>
+      <h2 style={{ margin: '0 0 8px' }}>{t('Want something different?')}</h2>
+      <div className="muted small" style={{ marginBottom: 8 }}>{t('Say it in your own words and the Coach will revise the whole plan.')}</div>
       <TextArea rows={2} maxLength={1000} value={refine} onChange={e => setRefine(e.target.value)}
         placeholder={t('e.g. “swap the squats for split squats, and Mondays are short”')} />
-      <div style={{ height: 10 }} />
+      <div style={{ height: 8 }} />
       <Button icon="reset" disabled={busy || !refine.trim()} onClick={askRefine}>{t('Ask for a revision')}</Button>
     </div>
 
@@ -167,7 +167,7 @@ function ChangeSet({ p, S, update, toast, nav }) {
     {!!marked.summary && <div className="card"><div className="muted small" style={{ lineHeight: 1.55 }}>{marked.summary}</div></div>}
 
     {marked.planMoved && <div className="card" style={{ borderColor: 'var(--yellow)' }}>
-      <div className="row" style={{ gap: 9 }}>
+      <div className="row" style={{ gap: 8 }}>
         <span className="lrow-i" style={{ '--tint': 'var(--yellow)' }}><Icon name="info" /></span>
         <div className="small" style={{ lineHeight: 1.45 }}>
           {t('Your plan changed since the Coach looked at it. Suggestions that no longer match are greyed out — ask for a fresh review to see them again.')}
@@ -179,18 +179,18 @@ function ChangeSet({ p, S, update, toast, nav }) {
       const stale = c.status === 'stale'
       const vals = changeValues(c)
       return <div key={c.id} className="card" style={stale ? { opacity: .55 } : null}>
-        <div className="row between" style={{ gap: 10, alignItems: 'flex-start' }}>
+        <div className="row between" style={{ gap: 8, alignItems: 'flex-start' }}>
           <div style={{ minWidth: 0, flex: 1 }}>
-            <div className="row" style={{ gap: 8, marginBottom: 3 }}>
+            <div className="row" style={{ gap: 8, marginBottom: 4 }}>
               <span className="small capitalize" style={{ fontWeight: 600 }}>{changeTitle(c)}</span>
             </div>
-            {vals && <div className="row" style={{ gap: 7, marginBottom: 5 }}>
+            {vals && <div className="row" style={{ gap: 8, marginBottom: 4 }}>
               <span className="tag">{vals.before}</span>
               <Icon name="chevronRight" style={{ fontSize: 12, color: 'var(--label-3)' }} />
               <span className="tag acc">{vals.after}</span>
             </div>}
             <div className="dim small" style={{ lineHeight: 1.45 }}>{c.why}</div>
-            {stale && <div className="small" style={{ color: 'var(--yellow)', marginTop: 6 }}>
+            {stale && <div className="small" style={{ color: 'var(--yellow)', marginTop: 8 }}>
               {t('Doesn’t match your plan any more — can’t be applied.')}
             </div>}
           </div>
@@ -201,7 +201,7 @@ function ChangeSet({ p, S, update, toast, nav }) {
 
     {!!marked.notes?.length && <div className="card">
       <h2 style={{ margin: '0 0 8px' }}>{t('Notes from the Coach')}</h2>
-      {marked.notes.map((n, i) => <div key={i} className="muted small" style={{ lineHeight: 1.5, padding: '6px 0', borderTop: i ? '1px solid var(--sep)' : 'none' }}>{n}</div>)}
+      {marked.notes.map((n, i) => <div key={i} className="muted small" style={{ lineHeight: 1.5, padding: '8px 0', borderTop: i ? '1px solid var(--sep)' : 'none' }}>{n}</div>)}
       <div className="dim small" style={{ marginTop: 8 }}>{t('These change nothing on their own.')}</div>
     </div>}
 
@@ -217,7 +217,7 @@ function ChangeSet({ p, S, update, toast, nav }) {
 function Header({ title, sub, nav }) {
   return <div className="hdr">
     <button className="iconbtn" onClick={() => nav('/coach')} aria-label={t('Back')}><Icon name="chevronLeft" /></button>
-    <div style={{ flex: 1, marginLeft: 10 }}>
+    <div style={{ flex: 1, marginLeft: 8 }}>
       <h1>{title}</h1>
       {sub && <div className="sub">{sub}</div>}
     </div>
