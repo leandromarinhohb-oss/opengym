@@ -1117,18 +1117,108 @@ h4.sec{
 @media (min-width:641px), (min-resolution:2dppx){ .photo-backdrop{background-image:var(--bg-lg)} }
 .photo-backdrop::after{
   content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.22) 24%, rgba(0,0,0,.3) 62%, rgba(0,0,0,.75) 100%);
+  background:linear-gradient(180deg, rgba(0,0,0,.66) 0%, rgba(0,0,0,.38) 24%, rgba(0,0,0,.44) 62%, rgba(0,0,0,.8) 100%);
 }
 :root[data-theme="light"] .photo-backdrop::after{
-  background:linear-gradient(180deg, rgba(242,242,247,.5) 0%, rgba(242,242,247,.22) 30%, rgba(242,242,247,.4) 70%, rgba(242,242,247,.8) 100%);
+  background:linear-gradient(180deg, rgba(242,242,247,.66) 0%, rgba(242,242,247,.5) 30%, rgba(242,242,247,.6) 70%, rgba(242,242,247,.86) 100%);
 }
 @keyframes photoin{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
 /* the page background would paint over a negative-z backdrop — let it through */
 body.photo-bg{background:transparent}
-body.photo-bg #app .card{
-  background:color-mix(in srgb, var(--surface) 72%, transparent);
-  -webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);
+
+/* ---------------------------------------------------------------- glass -- */
+/* Three glass layers over the photo backdrop:
+     1  panels   — cards, tiles, grouped lists: translucent fill + blur + a lit top edge
+     2  inlays   — anything inside a panel (stat boxes, rows, fields, chips, tracks):
+                   a thin tinted film, no blur of its own (blur inside blur buys nothing
+                   and costs frames on a phone)
+     3  floating — tab bar, sheets, dialogs, rest timer, toasts: the strongest blur,
+                   the most opaque fill, a soft drop shadow
+   Long lists of rows (.item) get a denser fill instead of blur, so scrolling the
+   exercise library stays smooth. */
+:root{
+  --glass-1:color-mix(in srgb,#1c1c1e 58%,transparent);
+  --glass-1-dense:color-mix(in srgb,#1c1c1e 82%,transparent);
+  --glass-2:rgba(255,255,255,.07);
+  --glass-2-press:rgba(255,255,255,.12);
+  --glass-3:color-mix(in srgb,#141416 72%,transparent);
+  --glass-hi:rgba(255,255,255,.16);
+  --glass-edge:rgba(255,255,255,.08);
+  --glass-shadow:0 14px 34px -16px rgba(0,0,0,.7);
+  --glass-blur:blur(24px) saturate(1.4);
+  --glass-blur-3:blur(32px) saturate(1.7);
 }
-body.photo-bg .hdr.home h1,body.photo-bg .hdr.home .sub{text-shadow:0 1px 10px rgba(0,0,0,.45)}
-:root[data-theme="light"] body.photo-bg .hdr.home h1,:root[data-theme="light"] body.photo-bg .hdr.home .sub{text-shadow:0 1px 8px rgba(255,255,255,.6)}
-body.photo-bg .hdr.home .iconbtn{background:color-mix(in srgb, var(--surface) 70%, transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+:root[data-theme="light"]{
+  --glass-1:rgba(255,255,255,.6);
+  --glass-1-dense:rgba(255,255,255,.84);
+  --glass-2:rgba(118,118,128,.1);
+  --glass-2-press:rgba(118,118,128,.18);
+  --glass-3:rgba(248,248,251,.74);
+  --glass-hi:rgba(255,255,255,.95);
+  --glass-edge:rgba(255,255,255,.6);
+  --glass-shadow:0 14px 34px -18px rgba(30,30,50,.35);
+}
+/* 1 · panels */
+body.photo-bg .card,body.photo-bg .tile,body.photo-bg .sect-b,body.photo-bg .list.grouped,
+body.photo-bg .ss-card,body.photo-bg .efftbl{
+  background:var(--glass-1);
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 0 0 1px var(--glass-edge),var(--glass-shadow);
+}
+body.photo-bg .item{background:var(--glass-1-dense);box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 0 0 1px var(--glass-edge)}
+body.photo-bg .list.grouped>.item{background:none;box-shadow:none}
+body.photo-bg .list.grouped>.item+.item{box-shadow:inset 0 var(--hair) 0 var(--sep-op)}
+body.photo-bg .item:active,body.photo-bg .tile.tappable:active,body.photo-bg .list.grouped>.item:active{background:var(--glass-2-press)}
+/* a panel inside a sheet sits on glass already — keep it a film, not a second blur */
+body.photo-bg .sheet .card,body.photo-bg .sheet .tile,body.photo-bg .sheet .item,body.photo-bg .sheet .sect-b{
+  background:var(--glass-2);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 0 0 1px var(--glass-edge)
+}
+/* 2 · inlays */
+body.photo-bg :is(.dash-kpi,.welcome-stats>div,.today-row,.dash-loads,.tag,.chip,.mchip,.stp,.timef,
+  .setrow .n,.setrow .setgo,.field,.input,.exnote,.searchf .field,.search .input,.btn:not(.primary):not(.tinted):not(.danger):not(.ghost):not(.plain),
+  .bw-pm,.glyph-cell,.cal-d,.thumb-x,.efftbl .hd,.ctip){
+  background:var(--glass-2);box-shadow:inset 0 0 0 1px var(--glass-edge)
+}
+body.photo-bg :is(.today-row,.chip,.bw-pm,.cal-d,.dash-load,.stp button,.setrow .setgo:not(:disabled)):active{background:var(--glass-2-press)}
+body.photo-bg :is(.dash-wd-p,.dash-reg-t,.mrow .bar,.hm-c.l0:not(.bm-lg),.wprog,#timer .bar){background:var(--glass-2)}
+body.photo-bg .welcome-bar{background:var(--glass-2-press)}
+body.photo-bg .seg{background:rgba(118,118,128,.24)}
+body.photo-bg .seg-sel{background:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 8px -2px rgba(0,0,0,.4)}
+:root[data-theme="light"] body.photo-bg .seg{background:rgba(118,118,128,.14)}
+:root[data-theme="light"] body.photo-bg .seg-sel{background:#fff;box-shadow:0 2px 8px -2px rgba(0,0,0,.18)}
+body.photo-bg .iconbtn{
+  background:var(--glass-3);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 0 0 1px var(--glass-edge)
+}
+/* 3 · floating */
+body.photo-bg #tabbar{
+  background:var(--glass-3);-webkit-backdrop-filter:var(--glass-blur-3);backdrop-filter:var(--glass-blur-3);
+  border-top:0;box-shadow:inset 0 1px 0 var(--glass-hi),0 -10px 30px -18px rgba(0,0,0,.6)
+}
+body.photo-bg .sheet,body.photo-bg .center{
+  background:var(--glass-3);-webkit-backdrop-filter:var(--glass-blur-3);backdrop-filter:var(--glass-blur-3);
+  box-shadow:inset 0 1px 0 var(--glass-hi),0 -12px 40px -16px rgba(0,0,0,.6)
+}
+body.photo-bg #timer{
+  background:color-mix(in srgb,var(--surface) 86%,transparent);
+  -webkit-backdrop-filter:var(--glass-blur-3);backdrop-filter:var(--glass-blur-3);
+  box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 0 0 1px var(--glass-edge),0 16px 40px -14px rgba(0,0,0,.7)
+}
+body.photo-bg #toast{background:var(--glass-3);box-shadow:inset 0 1px 0 var(--glass-hi),0 12px 30px -12px rgba(0,0,0,.6)}
+
+/* Text that sits straight on the photo (screen titles, section headers, footnotes between
+   panels) gets a soft halo in the veil's colour so it reads over bright and dark patches. */
+body.photo-bg :is(h4.sec,.sect-t,.sect-f,.hdr h1,.hdr .sub):not(.card *,.sheet *,.sect-b *){
+  text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 12px rgba(0,0,0,.7)
+}
+body.photo-bg :is(h4.sec,.sect-t,.sect-f):not(.card *,.sheet *,.sect-b *){color:rgba(235,235,245,.78)}
+:root[data-theme="light"] body.photo-bg :is(h4.sec,.sect-t,.sect-f,.hdr h1,.hdr .sub):not(.card *,.sheet *,.sect-b *){
+  text-shadow:0 0 2px rgba(255,255,255,.95),0 0 10px rgba(255,255,255,.9)
+}
+:root[data-theme="light"] body.photo-bg :is(h4.sec,.sect-t,.sect-f):not(.card *,.sheet *,.sect-b *){color:rgba(40,40,48,.82)}
+:root[data-theme="light"] body.photo-bg .hdr .sub:not(.card *,.sheet *){color:rgba(40,40,48,.8)}
+/* tinted buttons sitting on the photo get their own glass so the label keeps its contrast */
+body.photo-bg .btn.tinted:not(.card *,.sheet *,.sect-b *){
+  background:var(--glass-3);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 0 0 1px var(--glass-edge)
+}
