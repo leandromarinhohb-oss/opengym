@@ -96,7 +96,7 @@ function CreatedPlan({ p, S, update, toast, nav, refresh }) {
           <span className="small capitalize" style={{ fontWeight: 500 }}>{exName(e.id)}</span>
           <span className="small muted" style={{ whiteSpace: 'nowrap' }}>{exLine(e, S.unit)}</span>
         </div>
-        {!!e.why && <div className="dim" style={{ fontSize: '.72rem', marginTop: 4, lineHeight: 1.4 }}>{e.why}</div>}
+        {!!e.why && <div className="dim" style={{ fontSize: 'var(--fs-caption)', marginTop: 4, lineHeight: 1.4 }}>{e.why}</div>}
       </div>)}
       <div style={{ marginTop: 8 }}><BodyMap load={loadOfRoutine(r)} body={S.body} /></div>
     </div>)}

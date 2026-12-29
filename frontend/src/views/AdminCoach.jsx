@@ -73,11 +73,11 @@ export default function AdminCoach() {
     {d.enabled && <>
       <div className="tiles" style={{ textAlign: 'left', marginBottom: 8 }}>
         <div className="tile"><div className="l">Runtime</div>
-          <div className="v" style={{ fontSize: '.9rem', color: d.runtime.ok ? 'var(--green)' : 'var(--red)' }}>{d.runtime.ok ? 'ready' : 'missing'}</div></div>
+          <div className="v" style={{ fontSize: 'var(--fs-subhead)', color: d.runtime.ok ? 'var(--green)' : 'var(--red)' }}>{d.runtime.ok ? 'ready' : 'missing'}</div></div>
         <div className="tile"><div className="l">Credential</div>
-          <div className="v" style={{ fontSize: '.9rem', color: authed ? 'var(--green)' : 'var(--red)' }}>{authLabel(d.auth)}</div></div>
-        <div className="tile"><div className="l">Jobs today</div><div className="v" style={{ fontSize: '1.1rem' }}>{d.jobsToday}</div></div>
-        <div className="tile"><div className="l">Last run</div><div className="v" style={{ fontSize: '.85rem' }}>{rel(d.lastSuccess?.at)}</div></div>
+          <div className="v" style={{ fontSize: 'var(--fs-subhead)', color: authed ? 'var(--green)' : 'var(--red)' }}>{authLabel(d.auth)}</div></div>
+        <div className="tile"><div className="l">Jobs today</div><div className="v" style={{ fontSize: 'var(--fs-body)' }}>{d.jobsToday}</div></div>
+        <div className="tile"><div className="l">Last run</div><div className="v" style={{ fontSize: 'var(--fs-footnote)' }}>{rel(d.lastSuccess?.at)}</div></div>
       </div>
 
       {d.runtime.version && <div className="dim small" style={{ marginBottom: 8 }}>{meta.runtime || meta.label} · {d.runtime.version}</div>}
@@ -139,14 +139,14 @@ export default function AdminCoach() {
       {d.lastError && <>
         <h4 className="sec">Last failure</h4>
         <div className="small" style={{ color: 'var(--red)' }}>{d.lastError.errorClass}{d.lastError.detail ? ' — ' + d.lastError.detail : ''}</div>
-        <div className="dim" style={{ fontSize: '.72rem' }}>{rel(d.lastError.at)}</div>
+        <div className="dim" style={{ fontSize: 'var(--fs-caption)' }}>{rel(d.lastError.at)}</div>
       </>}
 
       {!!d.recent?.length && <>
         <h4 className="sec">Recent jobs</h4>
         {d.recent.slice(0, 8).map((e, i) => <div key={i} className="row between" style={{ padding: '4px 2px', borderBottom: '1px solid var(--sep)' }}>
           <span className="small">{e.kind}{e.trigger === 'scheduled' ? ' · scheduled' : ''}</span>
-          <span className="dim" style={{ fontSize: '.72rem' }}>
+          <span className="dim" style={{ fontSize: 'var(--fs-caption)' }}>
             <span style={{ color: e.outcome === 'failed' ? 'var(--red)' : e.outcome === 'ready' ? 'var(--acc)' : undefined }}>{e.outcome}</span>
             {e.ms ? ' · ' + Math.round(e.ms / 1000) + 's' : ''} · {rel(e.at)}
           </span>

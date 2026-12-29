@@ -171,7 +171,7 @@ export default function Home() {
       <div className="card">
         <div className="row" style={{ gap: 8, marginBottom: 8 }}>
           <span className="lrow-i"><Icon name="sparkles" /></span>
-          <div className="big" style={{ fontSize: 22 }}>{t('Welcome!')}</div>
+          <div className="big" style={{ fontSize: 'var(--fs-title2)' }}>{t('Welcome!')}</div>
         </div>
         <div className="muted small" style={{ marginBottom: 16 }}>{t('Set up your weekly routine to get going — or load a ready-made Push / Pull / Legs plan.')}</div>
         {coachOn && <>
@@ -193,7 +193,7 @@ export default function Home() {
       </div>
       {bw ? <>
         <div className="row" style={{ gap: 8, alignItems: 'baseline' }}>
-          <div className="big">{fmtNum(bw.w)} <span className="muted" style={{ fontSize: '1rem' }}>{S.unit}</span></div>
+          <div className="big">{fmtNum(bw.w)} <span className="muted" style={{ fontSize: 'var(--fs-body)' }}>{S.unit}</span></div>
           {/* only when it actually moved — an unchanged weight used to read as "− 0" */}
           {!!delta && (
             <span className="small row" style={{ gap: 2, fontWeight: 500, color: bwDeltaColor(delta, bw.w) }}>
@@ -216,7 +216,7 @@ export default function Home() {
     <div className="card tappable" style={{ cursor: 'pointer' }} onClick={() => calendarSheet()}>
       <div className="row between">
         <div>
-          <div className="row" style={{ gap: 8, fontSize: 22, fontWeight: 600, letterSpacing: '-.021em' }}>
+          <div className="row" style={{ gap: 8, fontSize: 'var(--fs-title2)', fontWeight: 600, letterSpacing: '-.021em' }}>
             <Icon name="flame" style={{ color: 'var(--orange)' }} />
             {t('{0} week streak', streakWeeks(S))}
           </div>

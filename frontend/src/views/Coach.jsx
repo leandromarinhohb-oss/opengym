@@ -189,7 +189,7 @@ function ConsentCard({ onDone }) {
   return <div className="card">
     <div className="row" style={{ gap: 8, marginBottom: 8 }}>
       <span className="lrow-i" style={{ '--tint': 'var(--acc)' }}><Icon name="sparkles" /></span>
-      <div className="big" style={{ fontSize: 20 }}>{t('Meet the Coach')}</div>
+      <div className="big" style={{ fontSize: 'var(--fs-title3)' }}>{t('Meet the Coach')}</div>
     </div>
     <div className="muted small" style={{ marginBottom: 16, lineHeight: 1.5 }}>
       {t('An AI coach that can design your plan and adjust it from what you actually log. It runs on this server, it never changes anything without your say-so, and it is off until you turn it on.')}
@@ -285,7 +285,7 @@ function LogCard({ coach }) {
     {(e.decisions || []).map(d => <div key={d.id} className="row between" style={{ padding: '8px 2px', borderBottom: '1px solid var(--sep)', gap: 8 }}>
       <div style={{ minWidth: 0 }}>
         <div className="small" style={{ fontWeight: 600 }}>{changeTitle(d)}</div>
-        {d.why && <div className="dim" style={{ fontSize: '.72rem', lineHeight: 1.4 }}>{d.why}</div>}
+        {d.why && <div className="dim" style={{ fontSize: 'var(--fs-caption)', lineHeight: 1.4 }}>{d.why}</div>}
       </div>
       <span className="tag" style={d.status === 'accepted' ? { color: 'var(--acc)' } : { color: 'var(--label-3)' }}>
         {d.status === 'accepted' ? t('applied') : t('declined')}
