@@ -126,6 +126,21 @@ export function effectiveRoutineId(S, iso) {
   const wd = new Date(iso + 'T12:00:00').getDay()
   return S.week[wd] || null
 }
+/**
+ * The next planned session after `fromISO` (per-day overrides included), looking up to
+ * `maxDays` ahead: { routine, iso, days } with days = 1 for tomorrow, or null when nothing
+ * is planned in that span.
+ */
+export function nextPlanned(S, fromISO, maxDays = 14) {
+  for (let i = 1; i <= maxDays; i++) {
+    const d = new Date(fromISO + 'T12:00:00'); d.setDate(d.getDate() + i)
+    const iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')
+    const id = effectiveRoutineId(S, iso)
+    const routine = id && S.routines.find(r => r.id === id)
+    if (routine) return { routine, iso, days: i }
+  }
+  return null
+}
 export function effectiveRoutine(S, iso) {
   const id = effectiveRoutineId(S, iso)
   return id ? S.routines.find(r => r.id === id) || null : null

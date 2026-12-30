@@ -787,4 +787,8 @@ export default {
   'Name saved': 'Nome salvo',
   'Shown in the welcome on Home. Stays on this phone.': 'Aparece na saudação do Início. Fica só neste celular.',
   'Gym': 'Academia',
+  // --- next workout on Home ---
+  'Next workout': 'Próximo treino',
+  'Tomorrow': 'Amanhã',
+  'in {0} days': 'em {0} dias',
 }

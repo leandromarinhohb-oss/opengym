@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useStore } from '../store/useStore.js'
-import { effectiveRoutine, effectiveRoutineId, streakWeeks, lastBW, setsDoneActive } from '../lib/history.js'
+import { effectiveRoutine, effectiveRoutineId, streakWeeks, lastBW, setsDoneActive, nextPlanned } from '../lib/history.js'
 import { fmtNum, fmtDate, todayISO, isoOf, weekKey, DAYS } from '../lib/format.js'
+import { EXIDX } from '../lib/exercises.js'
 import { t, dateLocale } from '../lib/i18n.js'
 import CountUp from '../components/CountUp.jsx'
 import { bwSheet, goalSheet, dayOverrideSheet, calendarSheet, startFlow, loadStarterPlan, bwDeltaColor, nameSheet } from '../sheets.jsx'
@@ -37,6 +38,28 @@ function CoachCard({ nav }) {
       </div>
       {ready ? <span className="tag acc">{t('Review')}</span> : <Icon name="chevronRight" className="chev" />}
     </div>
+  </div>
+}
+
+// "Next workout" row under today's: the next planned session after today, when it is, and
+// what it works (main target muscles) — tap opens the routine.
+function NextWorkout({ S, nav }) {
+  const n = nextPlanned(S, todayISO())
+  if (!n) return null
+  const { routine: r, iso, days } = n
+  const when = days === 1 ? t('Tomorrow') : new Date(iso + 'T12:00:00').toLocaleDateString(dateLocale(), { weekday: 'short' }).replace(/\.$/, '')
+  const targets = [...new Set(r.ex.map(e => EXIDX[e.id]?.tg).filter(Boolean))].slice(0, 3).map(m => t(m))
+  const count = t(r.ex.length === 1 ? '{0} exercise' : '{0} exercises', r.ex.length)
+  return <div className="today-row next-row" onClick={() => nav('/plan/r/' + r.id)}>
+    <div className="row" style={{ gap: 8, minWidth: 0 }}>
+      <span className="lrow-i" style={{ background: 'var(--blue)' }}><Icon name={glyphOf(r.emoji)} /></span>
+      <div style={{ minWidth: 0 }}>
+        <div className="lbl2">{t('Next workout')} · {when}</div>
+        <div className="ttl">{r.name}</div>
+        <div className="next-sub">{days > 1 ? t('in {0} days', days) + ' · ' : ''}{count}{targets.length ? ' · ' + targets.join(', ') : ''}</div>
+      </div>
+    </div>
+    <Icon name="chevronRight" className="chev" />
   </div>
 }
 
@@ -163,6 +186,7 @@ export default function Home() {
         {/* the welcome card above owns the Start/Resume button — here the row just links */}
         <Icon name={S.active || routine ? 'chevronRight' : 'plus'} className="chev" />
       </div>
+      <NextWorkout S={S} nav={nav} />
     </div>
 
     {coachOn && <CoachCard nav={nav} />}
