@@ -21,6 +21,10 @@ export const DEF = {
   // same app it was before the feature existed, which is what Epic F asks for. Shape and
   // bounds live in lib/coach.js.
   coach: null,
+  // "Minha rotina" on Home: one record per day { water: ml, meals, supps: {name: true}, sleep: min }
+  // and the targets those are measured against.
+  daily: {},
+  dailyGoals: { water: 3000, meals: 5, sleep: 480, supps: ['Creatina', 'Whey protein'] },
   // Display name for the welcome on Home when there is no account (standalone / mobile / guest).
   name: ''
 }

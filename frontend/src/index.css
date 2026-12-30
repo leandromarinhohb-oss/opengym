@@ -1176,12 +1176,13 @@ body.photo-bg .sheet .card,body.photo-bg .sheet .tile,body.photo-bg .sheet .item
 /* 2 · inlays */
 body.photo-bg :is(.dash-kpi,.welcome-stats>div,.today-row,.dash-loads,.tag,.chip,.mchip,.stp,.timef,
   .setrow .n,.setrow .setgo,.field,.input,.exnote,.searchf .field,.search .input,.btn:not(.primary):not(.tinted):not(.danger):not(.ghost):not(.plain),
-  .bw-pm,.glyph-cell,.cal-d,.thumb-x,.efftbl .hd,.ctip){
+  .bw-pm,.glyph-cell,.cal-d,.thumb-x,.efftbl .hd,.ctip,.myr-tile,.myr-li){
   background:var(--glass-2);box-shadow:inset 0 0 0 1px var(--glass-edge)
 }
 body.photo-bg :is(.today-row,.chip,.bw-pm,.cal-d,.dash-load,.stp button,.setrow .setgo:not(:disabled)):active{background:var(--glass-2-press)}
-body.photo-bg :is(.dash-wd-p,.dash-reg-t,.mrow .bar,.hm-c.l0:not(.bm-lg),.wprog,#timer .bar){background:var(--glass-2)}
+body.photo-bg :is(.myr-bar,.dash-wd-p,.dash-reg-t,.mrow .bar,.hm-c.l0:not(.bm-lg),.wprog,#timer .bar){background:var(--glass-2)}
 body.photo-bg .welcome-bar{background:var(--glass-2-press)}
+body.photo-bg .myr-tile:has(.myr-open:active){background:var(--glass-2-press)}
 body.photo-bg .seg{background:rgba(118,118,128,.24)}
 body.photo-bg .seg-sel{background:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 8px -2px rgba(0,0,0,.4)}
 :root[data-theme="light"] body.photo-bg .seg{background:rgba(118,118,128,.14)}
@@ -1228,3 +1229,49 @@ body.photo-bg .btn.tinted:not(.card *,.sheet *,.sect-b *){
 .next-row .ttl{font-size:var(--fs-body)}
 .next-sub{font-size:var(--fs-footnote);color:var(--label-2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .next-sub::first-letter{text-transform:uppercase}
+
+/* ======================= Minha rotina (Home) ======================= */
+/* 2×2 quick-log tiles. Each tile takes its colour from --tint (set inline): icon chip,
+   progress fill and the "+ Registrar" link. Spacing on the 8-point grid. */
+.myr-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.myr-tile{position:relative;display:flex;flex-direction:column;min-width:0;padding:0 16px 8px;border-radius:var(--r);
+  background:var(--surface-2);-webkit-tap-highlight-color:transparent;transition:transform .2s var(--ease),background-color .2s;
+  animation:popin .5s var(--ease) both}
+.myr-tile:nth-child(2){animation-delay:70ms}.myr-tile:nth-child(3){animation-delay:140ms}.myr-tile:nth-child(4){animation-delay:210ms}
+.myr-tile:has(.myr-open:active){transform:scale(.97)}
+.myr-open{display:flex;flex-direction:column;align-items:stretch;min-width:0;margin:0 -16px;padding:16px 16px 0;border:0;background:none;
+  color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:var(--r) var(--r) 0 0}
+.myr-open>span{display:block}.myr-open>.myr-top{display:flex}
+.myr-open:focus-visible,.myr-act:focus-visible{outline:2px solid var(--tint);outline-offset:-2px}
+.myr-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px}
+.myr-ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:18px;color:var(--tint);
+  background:color-mix(in srgb,var(--tint) 18%,transparent)}
+.myr-corner{font-size:var(--fs-footnote);font-weight:600;color:var(--tint);font-variant-numeric:tabular-nums;line-height:32px}
+.myr-ttl{font-size:var(--fs-footnote);font-weight:600;color:var(--label);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.myr-val{font-size:var(--fs-title3);font-weight:700;letter-spacing:-.022em;line-height:1.2;margin-top:4px;font-variant-numeric:tabular-nums;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.myr-sub{font-size:var(--fs-caption);color:var(--label-2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.myr-bar{height:6px;border-radius:3px;background:var(--fill-3,rgba(120,120,128,.2));margin-top:8px;overflow:hidden}
+.myr-bar>span{display:block;height:100%;border-radius:inherit;background:var(--tint);transform-origin:left;
+  transition:width .45s var(--ease);animation:growx .7s var(--ease) .25s both}
+.myr-act{display:flex;align-items:center;gap:4px;align-self:flex-start;margin:4px -8px 0;padding:8px;min-height:36px;border:0;background:none;
+  color:var(--tint);font:inherit;font-size:var(--fs-footnote);font-weight:600;cursor:pointer;border-radius:8px;max-width:calc(100% + 16px)}
+.myr-act svg{font-size:14px;flex:none}
+.myr-act:active{background:color-mix(in srgb,var(--tint) 16%,transparent)}
+/* coloured text is mixed toward the label colour: darker on light, lighter on dark — keeps the tint, gains contrast */
+.myr-corner,.myr-act,.myr-ic{color:color-mix(in srgb,var(--tint) 80%,var(--label))}
+/* sheets */
+.myr-big{font-size:var(--fs-large);font-weight:700;letter-spacing:-.026em;font-variant-numeric:tabular-nums;margin:4px 0 16px}
+.myr-of{font-size:var(--fs-body);font-weight:500;color:var(--label-3);letter-spacing:0}
+.myr-quick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.myr-list{display:flex;flex-direction:column;gap:8px}
+.myr-li{display:flex;align-items:center;border-radius:var(--r);background:var(--surface-2);padding-right:4px}
+.myr-check{flex:1;min-width:0;display:flex;align-items:center;gap:16px;padding:12px 16px;border:0;background:none;color:inherit;font:inherit;
+  font-size:var(--fs-body);text-align:left;cursor:pointer}
+.myr-check .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.myr-check .box{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:14px;color:#fff;
+  box-shadow:inset 0 0 0 2px var(--label-3);transition:background-color .2s,box-shadow .2s}
+.myr-check.on .box{background:var(--pink);box-shadow:none;animation:popin .35s var(--ease)}
+.myr-check.on .nm{color:var(--label-2)}
+.myr-x{width:44px;height:44px;border:0;background:none;color:var(--label-3);display:grid;place-items:center;font-size:16px;cursor:pointer;border-radius:50%}
+.myr-x:active{background:var(--glass-2-press,rgba(120,120,128,.2))}
