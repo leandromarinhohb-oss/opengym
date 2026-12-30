@@ -1117,7 +1117,7 @@ h4.sec{
 @media (min-width:641px), (min-resolution:2dppx){ .photo-backdrop{background-image:var(--bg-lg)} }
 .photo-backdrop::after{
   content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg, rgba(0,0,0,.66) 0%, rgba(0,0,0,.38) 24%, rgba(0,0,0,.44) 62%, rgba(0,0,0,.8) 100%);
+  background:linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,.12) 24%, rgba(0,0,0,.2) 62%, rgba(0,0,0,.7) 100%);
 }
 :root[data-theme="light"] .photo-backdrop::after{
   background:linear-gradient(180deg, rgba(242,242,247,.66) 0%, rgba(242,242,247,.5) 30%, rgba(242,242,247,.6) 70%, rgba(242,242,247,.86) 100%);
